@@ -1,0 +1,58 @@
+wish_id,teacher_id,teacher_label,teacher_category,faculty_id,home_department,course_code,session_types,rank,max_teaching_days,lives_far,earliest_start,latest_end,preferred_days,unavailable_slots,priority
+W01,T01,Prof_T01 (INFO),permanent,FAC_SCIENCES,INFO,ALGO2,Cours;TD,1,2,false,08:00,17:00,Sunday;Monday,,soft
+W02,T11,Prof_T11 (INFO TP),vacataire,FAC_SCIENCES,INFO,ALGO2,TP,1,2,false,08:00,17:00,Sunday;Tuesday,,soft
+W03,T02,Prof_T02 (INFO),permanent,FAC_SCIENCES,INFO,BDD,Cours;TD,1,2,true,,,Sunday;Tuesday,THU_6,soft
+W04,T03,Prof_T03 (INFO),permanent,FAC_SCIENCES,INFO,BDD,Cours,1,2,false,08:00,17:00,Monday;Wednesday,,soft
+W05,T12,Prof_T12 (INFO TP),vacataire,FAC_SCIENCES,INFO,BDD,TP,1,2,true,,,Monday;Wednesday,,soft
+W06,T04,Prof_T04 (INFO SI),permanent,FAC_SCIENCES,INFO,COMP,Cours;TD;TP,1,2,true,,,Tuesday;Wednesday,SUN_1;SUN_2,hard
+W07,T03,Prof_T03 (INFO ISIL),permanent,FAC_SCIENCES,INFO,GL_ISIL,Cours;TD;TP,1,2,false,08:00,17:00,Monday;Wednesday,,soft
+W08,T05,Prof_T05 (INFO IA/SIAA),permanent,FAC_SCIENCES,INFO,SIAA_IA,Cours;TP,1,2,false,09:30,17:00,Wednesday;Thursday,,soft
+W09,T05,Prof_T05 (INFO IA/SIAA),permanent,FAC_SCIENCES,INFO,ML_IA,Cours;TP,1,2,false,09:30,17:00,Wednesday;Thursday,,soft
+W10,T15,Prof_T15 (INFO GLAA/RSD),permanent,FAC_SCIENCES,INFO,ARCH_GLAA,Cours;TP,1,2,false,08:00,17:00,Sunday;Tuesday,,soft
+W11,T15,Prof_T15 (INFO GLAA/RSD),permanent,FAC_SCIENCES,INFO,NET_RSD,Cours;TP,1,2,false,08:00,17:00,Sunday;Tuesday,,soft
+W12,T16,Prof_T16 (INFO DS/M2),permanent,FAC_SCIENCES,INFO,BIGDATA_DS,Cours;TP,1,2,true,,,Monday;Thursday,,soft
+W13,T16,Prof_T16 (INFO DS/M2),permanent,FAC_SCIENCES,INFO,DL_M2IA,Cours;TP,1,2,true,,,Monday;Thursday,,soft
+W14,T22,Prof_T22 (INFO M2 SIAA),admin_post,FAC_SCIENCES,INFO,ERP_M2SIAA,Cours;TP,1,2,false,08:00,17:00,Sunday;Wednesday,,soft
+W15,T06,Prof_T06 (MATH Shared),permanent,FAC_SCIENCES,MATH,ANALYSE2,Cours;TD,1,2,false,08:00,15:30,Sunday;Monday,TUE_1;TUE_2,hard
+W16,T17,Prof_T17 (MATH),permanent,FAC_SCIENCES,MATH,ANALYSE3,Cours;TD,1,2,false,08:00,17:00,Monday;Wednesday,,soft
+W17,T17,Prof_T17 (MATH),permanent,FAC_SCIENCES,MATH,MODEL_M1,Cours;TD,1,2,false,08:00,17:00,Monday;Wednesday,,soft
+W18,T23,Prof_T23 (MATH L2/M1),permanent,FAC_SCIENCES,MATH,ALG2_MATH,Cours;TD,1,2,true,,,Sunday;Tuesday,,soft
+W19,T24,Prof_T24 (MATH M1),permanent,FAC_SCIENCES,MATH,EDP_M1,Cours;TD,1,2,false,08:00,17:00,Tuesday;Thursday,,soft
+W20,T24,Prof_T24 (MATH M1),permanent,FAC_SCIENCES,MATH,PROBA_M1,Cours;TD,1,2,false,08:00,17:00,Tuesday;Thursday,,soft
+W21,T25,Prof_T25 (SNV L1),permanent,FAC_SCIENCES,SNV,BIO1_SNV,Cours;TD,1,2,false,08:00,17:00,Sunday;Monday,,soft
+W22,T07,Prof_T07 (SNV L2),permanent,FAC_SCIENCES,SNV,BIOCELL,Cours;TD;TP,1,2,true,,,Monday;Tuesday,,soft
+W23,T18,Prof_T18 (SNV L3),permanent,FAC_SCIENCES,SNV,BIOCHIM3,Cours;TP,1,2,false,08:00,17:00,Sunday;Wednesday,,soft
+W24,T18,Prof_T18 (SNV L3),permanent,FAC_SCIENCES,SNV,ECOL3,Cours;TD,1,2,false,08:00,17:00,Sunday;Wednesday,,soft
+W25,T19,Prof_T19 (SNV Agro/BEMA),permanent,FAC_SCIENCES,SNV,AGRO3,Cours;TP,1,2,true,,,Tuesday;Thursday,,soft
+W26,T19,Prof_T19 (SNV Agro/BEMA),permanent,FAC_SCIENCES,SNV,BEMA3,Cours;TP,1,2,true,,,Tuesday;Thursday,,soft
+W27,T26,Prof_T26 (SNV Alim/M1),permanent,FAC_SCIENCES,SNV,ALIM3,Cours;TP,1,2,false,08:00,17:00,Monday;Wednesday,,soft
+W28,T26,Prof_T26 (SNV Alim/M1),permanent,FAC_SCIENCES,SNV,BIOTECH_M1,Cours;TP,1,2,false,08:00,17:00,Monday;Wednesday,,soft
+W29,T27,Prof_T27 (SNV M1 Micro),admin_post,FAC_SCIENCES,SNV,MICRO_M1,Cours;TP,1,2,true,,,Sunday;Tuesday,,soft
+W30,T28,Prof_T28 (PHYS L1 SM),permanent,FAC_SCIENCES,PHYS,MECA1_SM,Cours;TD,1,2,false,08:00,17:00,Sunday;Monday,,soft
+W31,T08,Prof_T08 (PHYS L2),permanent,FAC_SCIENCES,PHYS,PHYS2,Cours;TD;TP,1,2,false,08:00,17:00,Sunday;Wednesday,,soft
+W32,T20,Prof_T20 (PHYS L3),permanent,FAC_SCIENCES,PHYS,MAT_PHYS3,Cours;TP,1,2,false,09:30,17:00,Monday;Thursday,,soft
+W33,T20,Prof_T20 (PHYS L3),permanent,FAC_SCIENCES,PHYS,QUANT3,Cours;TP,1,2,false,09:30,17:00,Monday;Thursday,,soft
+W34,T29,Prof_T29 (PHYS Energ/M1),permanent,FAC_SCIENCES,PHYS,ENERG3,Cours;TP,1,2,true,,,Tuesday;Wednesday,,soft
+W35,T29,Prof_T29 (PHYS Energ/M1),permanent,FAC_SCIENCES,PHYS,SOLAR_M1,Cours;TP,1,2,true,,,Tuesday;Wednesday,,soft
+W36,T09,Prof_T09 (CHIM L2),permanent,FAC_SCIENCES,CHIM,CHIM_ORG,Cours;TD;TP,1,2,true,,,Tuesday;Thursday,,soft
+W37,T21,Prof_T21 (CHIM L3/M1),permanent,FAC_SCIENCES,CHIM,CHIM_ANAL3,Cours;TP,1,2,false,08:00,17:00,Sunday;Wednesday,,soft
+W38,T21,Prof_T21 (CHIM L3/M1),permanent,FAC_SCIENCES,CHIM,CHIM_PHAR,Cours;TP,1,2,false,08:00,17:00,Sunday;Wednesday,,soft
+W39,T30,Prof_T30 (CHIM Fond/M1),permanent,FAC_SCIENCES,CHIM,CHIM_F3,Cours;TP,1,2,false,08:00,17:00,Monday;Thursday,,soft
+W40,T30,Prof_T30 (CHIM Fond/M1),permanent,FAC_SCIENCES,CHIM,CHIM_ORG_M1,Cours;TP,1,2,false,08:00,17:00,Monday;Thursday,,soft
+W41,T31,Prof_T31 (CHIM Mat M1),permanent,FAC_SCIENCES,CHIM,CHIM_MAT_M1,Cours;TP,1,2,true,,,Sunday;Wednesday,,soft
+W42,T10,Prof_T10 (INFO/SM Shared),vacataire,FAC_SCIENCES,INFO,INFO_SM,TP,1,2,false,09:30,17:00,Tuesday;Thursday,,soft
+W43,T13,Prof_T13 (L1 MI ASD1),permanent,FAC_SCIENCES,INFO,ALGO1,Cours;TD,1,2,false,08:00,17:00,Saturday;Sunday,,soft
+W44,T14,Prof_T14 (L1 MI TP),vacataire,FAC_SCIENCES,INFO,ALGO1,TP,1,2,false,08:00,17:00,Saturday;Monday,,soft
+W45,T31,Prof_T31 (CHIM Mat M1),permanent,FAC_SCIENCES,CHIM,CHIM_PHAR,Cours,1,2,true,,,Sunday;Wednesday,,soft
+W46,T32,Prof_T32 (MATH L1 MI),permanent,FAC_SCIENCES,MATH,ANALYSE1,Cours;TD,1,2,false,08:00,17:00,Saturday;Sunday,,soft
+W47,T33,Prof_T33 (MATH L1 MI),permanent,FAC_SCIENCES,MATH,ALGEBRE1,Cours;TD,1,2,false,08:00,17:00,Monday;Tuesday,,soft
+W48,T34,Prof_T34 (INFO L1 SM1),permanent,FAC_SCIENCES,INFO,SM1,Cours;TD,1,2,false,08:00,17:00,Saturday;Tuesday,,soft
+W49,T35,Prof_T35 (INFO L2 SE1),permanent,FAC_SCIENCES,INFO,SE1,Cours;TD,1,2,false,08:00,17:00,Sunday;Wednesday,,soft
+W50,T11,Prof_T11 (INFO TP),vacataire,FAC_SCIENCES,INFO,SE1,TP,1,2,false,08:00,17:00,Sunday;Tuesday,,soft
+W51,T36,Prof_T36 (INFO L2 POO),permanent,FAC_SCIENCES,INFO,POO,Cours;TP,1,2,false,09:30,17:00,Monday;Thursday,,soft
+W52,T37,Prof_T37 (INFO L2 THL),permanent,FAC_SCIENCES,INFO,THL,Cours;TD,1,2,true,,,Tuesday;Thursday,,soft
+W53,T38,Prof_T38 (SNV L1 TP),vacataire,FAC_SCIENCES,SNV,BIO1_SNV,TP,1,2,false,08:00,17:00,Sunday;Tuesday,,soft
+W54,T39,Prof_T39 (PHYS L1 TP),vacataire,FAC_SCIENCES,PHYS,MECA1_SM,TP,1,2,false,08:00,17:00,Monday;Wednesday,,soft
+W55,T40,Prof_T40 (CHIM L1 SM),permanent,FAC_SCIENCES,CHIM,CHIM1_SM,Cours;TD,1,2,false,08:00,17:00,Sunday;Tuesday,,soft
+W56,T41,Prof_T41 (CHIM L1 TP),vacataire,FAC_SCIENCES,CHIM,CHIM1_SM,TP,1,2,false,08:00,17:00,Monday;Wednesday,,soft
+W57,T42,Prof_T42 (MATH L1 SM),permanent,FAC_SCIENCES,MATH,MATH1_SM,Cours;TD,1,2,false,08:00,17:00,Tuesday;Thursday,,soft

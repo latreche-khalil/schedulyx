@@ -1,0 +1,38 @@
+specialty_code,department_id,faculty_id,cycle,title_fr,title_ar,default_home_zone,publishing_channel
+L1_MI,MATH,FAC_SCIENCES,L1,Tronc Commun Math-Info (MI),الجذع المشترك رياضيات وإعلام آلي,Wing_Right_MI,DepInfoSkikda / Faculty Site
+L2_MATH,MATH,FAC_SCIENCES,L2,Licence 2 Mathematiques,ليسانس 2 رياضيات,Wing_Right_MI,Faculty Site / Moodle
+L3_MATH,MATH,FAC_SCIENCES,L3,Mathematiques Generales et Appliquees,رياضيات عامة وتطبيقية,Wing_Right_MI,Faculty Site / Moodle
+M1_ANALYSE,MATH,FAC_SCIENCES,M1,Master Analyse Mathematique et Applications,التحليل الرياضي والتطبيقات,Wing_Right_MI,Faculty Site / Moodle
+M1_PROBA_STAT,MATH,FAC_SCIENCES,M1,Master Probabilites et Statistique,الاحتمالات والإحصاء,Wing_Right_MI,Faculty Site / Moodle
+M1_MATH_APP,MATH,FAC_SCIENCES,M1,Master Mathematiques Appliquees et Modelisation,الرياضيات التطبيقية والنمذجة,Wing_Right_MI,Faculty Site / Moodle
+L2_Info,INFO,FAC_SCIENCES,L2,Licence 2 Informatique,ليسانس 2 إعلام آلي,Wing_Right_MI,DepInfoSkikda (PDF)
+L3_SI,INFO,FAC_SCIENCES,L3,Systemes d'Information (SI),أنظمة المعلومات,Wing_Right_MI,DepInfoSkikda (PDF)
+L3_ISIL,INFO,FAC_SCIENCES,L3,Ingenierie des Systemes d'Information et du Logiciel (ISIL),هندسة أنظمة المعلومات والبرمجيات,Wing_Right_MI,DepInfoSkikda (PDF)
+M1_IA,INFO,FAC_SCIENCES,M1,Master 1 Intelligence Artificielle (IA),ماستر 1 الذكاء الاصطناعي,Wing_Right_MI,DepInfoSkikda (PDF)
+M1_GLAA,INFO,FAC_SCIENCES,M1,Master 1 Genie Logiciel et Applications Avancees (GLAA),ماستر 1 هندسة البرمجيات والتطبيقات المتقدمة,Wing_Right_MI,DepInfoSkikda (PDF)
+M1_SIAA,INFO,FAC_SCIENCES,M1,Master 1 Systemes d'Information et Applications Avancees (SIAA),ماستر 1 أنظمة المعلومات المتقدمة وتطبيقاتها,Wing_Right_MI,DepInfoSkikda (PDF)
+M1_RSD,INFO,FAC_SCIENCES,M1,Master 1 Reseaux et Systemes Distribues (RSD),ماستر 1 الشبكات والأنظمة الموزعة,Wing_Right_MI,DepInfoSkikda (PDF)
+M1_DS,INFO,FAC_SCIENCES,M1,Master 1 Data Science (DS),ماستر 1 علم البيانات,Wing_Right_MI,DepInfoSkikda (PDF)
+M2_IA,INFO,FAC_SCIENCES,M2,Master 2 Intelligence Artificielle (IA),ماستر 2 الذكاء الاصطناعي,Wing_Right_MI,DepInfoSkikda (PDF)
+M2_SIAA,INFO,FAC_SCIENCES,M2,Master 2 SIAA,ماستر 2 أنظمة المعلومات المتقدمة,Wing_Right_MI,DepInfoSkikda (PDF)
+L1_SNV,SNV,FAC_SCIENCES,L1,Tronc Commun SNV,الجذع المشترك علوم الطبيعة والحياة,Wing_Left_SNV_SM,Page Facebook SNV
+L2_SNV,SNV,FAC_SCIENCES,L2,Licence 2 SNV,ليسانس 2 علوم الطبيعة والحياة,Wing_Left_SNV_SM,Page Facebook SNV
+L3_BIOCHIM,SNV,FAC_SCIENCES,L3,Biochimie et Microbiologie,الكيمياء الحيوية وعلم الأحياء الدقيقة,Wing_Left_SNV_SM,Page Facebook SNV
+L3_ECOL,SNV,FAC_SCIENCES,L3,Ecologie et Environnement,علم البيئة والمحيط,Wing_Left_SNV_SM,Page Facebook SNV
+L3_BEMA,SNV,FAC_SCIENCES,L3,Biologie et Ecologie des Milieux Aquatiques (BEMA),علم الأحياء والبيئة للبيئات المائية,Wing_Left_SNV_SM,Page Facebook SNV
+L3_AGRO,SNV,FAC_SCIENCES,L3,Sciences Agronomiques,علوم الفلاحة,Wing_Left_SNV_SM,Page Facebook SNV
+L3_ALIM,SNV,FAC_SCIENCES,L3,Sciences Alimentaires et Controle Qualite,علوم غذائية ومراقبة النوعية,Wing_Left_SNV_SM,Page Facebook SNV
+M1_BIOTECH,SNV,FAC_SCIENCES,M1,Master Biotechnologie Vegetale et Animale,البيوتكنولوجيا النباتية والحيوانية,Wing_Left_SNV_SM,Page Facebook SNV
+M1_MICROBIO,SNV,FAC_SCIENCES,M1,Master Microbiologie Appliquee,الميكروبيولوجيا التطبيقية,Wing_Left_SNV_SM,Page Facebook SNV
+L1_SM,PHYS,FAC_SCIENCES,L1,Tronc Commun Sciences de la Matiere (SM),الجذع المشترك علوم المادة,Wing_Left_SNV_SM,Faculty Site / Moodle
+L2_PHYS,PHYS,FAC_SCIENCES,L2,Licence 2 Physique,ليسانس 2 فيزياء,Wing_Left_SNV_SM,Faculty Site / Moodle
+L3_PHYS_FOND,PHYS,FAC_SCIENCES,L3,Physique Fondamentale,فيزياء أساسية,Wing_Left_SNV_SM,Faculty Site / Moodle
+L3_PHYS_ENERG,PHYS,FAC_SCIENCES,L3,Physique Energetique,فيزياء طاقوية,Wing_Left_SNV_SM,Faculty Site / Moodle
+L3_PHYS_MAT,PHYS,FAC_SCIENCES,L3,Physique des Materiaux,فيزياء المواد,Wing_Left_SNV_SM,Faculty Site / Moodle
+M1_PHYS_ENR,PHYS,FAC_SCIENCES,M1,Master Physique des Materiaux et Energies Renouvelables,فيزياء المواد والطاقات المتجددة,Wing_Left_SNV_SM,Faculty Site / Moodle
+L2_CHIM,CHIM,FAC_SCIENCES,L2,Licence 2 Chimie,ليسانس 2 كيمياء,Wing_Left_SNV_SM,Faculty Site / Moodle
+L3_CHIM_FOND,CHIM,FAC_SCIENCES,L3,Chimie Fondamentale,كيمياء أساسية,Wing_Left_SNV_SM,Faculty Site / Moodle
+L3_CHIM_ANAL,CHIM,FAC_SCIENCES,L3,Chimie Analytique,كيمياء تحليلية,Wing_Left_SNV_SM,Faculty Site / Moodle
+M1_CHIM_PHARMA,CHIM,FAC_SCIENCES,M1,Master Chimie Pharmaceutique,الكيمياء الصيدلانية,Wing_Left_SNV_SM,Faculty Site / Moodle
+M1_CHIM_ORG,CHIM,FAC_SCIENCES,M1,Master Chimie Organique et Analytique,الكيمياء العضوية والتحليلية,Wing_Left_SNV_SM,Faculty Site / Moodle
+M1_CHIM_MAT,CHIM,FAC_SCIENCES,M1,Master Chimie des Materiaux et Environnement,كيمياء المواد والبيئة,Wing_Left_SNV_SM,Faculty Site / Moodle

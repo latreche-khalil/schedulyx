@@ -1,0 +1,1049 @@
+\documentclass[12pt,a4paper,oneside]{report}
+
+% ================================================================
+% SCHEDULYX X - Technical Project Documentation
+% Team OUTLIERS | The Exception Is Our Standard
+% ================================================================
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{setspace}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{amsmath,amssymb}
+\usepackage{float}
+\usepackage{tabularx}
+\usepackage{titlesec}
+\usepackage{caption}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!45!black,
+  urlcolor=blue!55!black,
+  citecolor=blue!45!black,
+  pdftitle={SCHEDULYX X - Technical Documentation},
+  pdfauthor={Team OUTLIERS},
+  pdfsubject={Intelligent University Timetabling and Constraint Optimization}
+}
+
+\setstretch{1.12}
+\setlist[itemize]{itemsep=3pt,topsep=4pt,leftmargin=1.5em}
+\setlist[enumerate]{itemsep=3pt,topsep=4pt,leftmargin=1.7em}
+\setlist[description]{style=nextline,leftmargin=1.2em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.2}
+
+\definecolor{codegray}{RGB}{245,245,245}
+\definecolor{commentgreen}{RGB}{30,115,70}
+\lstdefinestyle{code}{
+  backgroundcolor=\color{codegray},
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{blue!65!black}\bfseries,
+  commentstyle=\color{commentgreen},
+  stringstyle=\color{red!55!black},
+  breaklines=true,
+  frame=single,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  showstringspaces=false,
+  tabsize=4,
+  keepspaces=true
+}
+\lstset{style=code}
+
+\title{
+  \vspace*{1.0cm}
+  {\Huge\bfseries SCHEDULYX X}\\[0.35cm]
+  {\Large Adaptive University Resource Utilization \& Scheduling Intelligence}\\[0.45cm]
+  {\normalsize Hackathon IA -- \textit{``IA l\'eg\`ere pour l'universit\'e alg\'erienne''}}\\[0.9cm]
+  {\large Technical and Project Documentation}\\[0.8cm]
+  {\large Team OUTLIERS}\\[0.2cm]
+  {\normalsize\itshape The Exception Is Our Standard.}\\[1.2cm]
+  {\normalsize Project concept, requirements, optimization model, architecture, and implementation plan}
+}
+\author{Prepared by Team OUTLIERS}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\clearpage
+\pagenumbering{roman}
+\tableofcontents
+\listoftables
+\clearpage
+\pagenumbering{arabic}
+
+% ================================================================
+\chapter{Project Overview}
+% ================================================================
+
+\section{Introduction}
+SCHEDULYX X is a proposed intelligent academic timetabling system designed to help an Algerian university department---specifically within the LMD framework (Licence, Master, Doctorat)---create, evaluate, diagnose, and adapt teaching schedules. The project addresses a practical administrative problem: timetables are frequently prepared and updated manually using spreadsheets, word-processing documents, or paper-based workflows across amphitheaters (\textit{Cours}), classrooms (\textit{TD}), and computer laboratories (\textit{TP}). As the number of modules, teachers, student groups, rooms, and scheduling rules grows, manual construction becomes fragile and time-consuming to maintain.
+
+Typical consequences include overlapping sessions, unsuitable room assignments, uneven distribution of classes during the academic week (Sunday--Thursday), inconvenient student gaps, and repeated manual rework whenever a teacher is absent, a room becomes unavailable, or a new student group is added.
+
+SCHEDULYX X models academic scheduling as a constraint-based optimization and automated reasoning problem. Rather than filling timetable cells arbitrarily, the application represents the resources and rules of the department, searches for an assignment that satisfies mandatory conditions while optimizing timetable quality, diagnoses conflicting rules when no valid schedule exists, and repairs existing schedules with minimal disruption.
+
+\section{Project Identity}
+\begin{itemize}
+  \item \textbf{Project name:} SCHEDULYX X
+  \item \textbf{Project description:} Adaptive University Resource Utilization \& Scheduling Intelligence
+  \item \textbf{Hackathon theme:} \textit{``IA l\'eg\`ere pour l'universit\'e alg\'erienne''} (November 26--29, 2026)
+  \item \textbf{Team name:} OUTLIERS
+  \item \textbf{Team slogan:} The Exception Is Our Standard.
+  \item \textbf{Primary domain:} Symbolic Artificial Intelligence, constraint programming, resource-utilization optimization, explainable conflict diagnosis, and decision support.
+  \item \textbf{Distribution:} Local-first, 100\% offline, open-source software released under a permissive open license.
+\end{itemize}
+
+\section{Problem Statement}
+Universities rarely suffer solely from timetable construction; more fundamentally, they often lack visibility into how efficiently their physical and teaching resources are actually used. In everyday Algerian department operations, four recurring inefficiencies compound one another:
+\begin{itemize}
+  \item \textbf{Seat-capacity waste:} a 100-seat amphitheater or large lecture hall is assigned to a 20-student session while smaller rooms sit idle.
+  \item \textbf{Underutilized specialized assets:} scarce computer laboratories (\textit{Labos TP}) are used for only a few hours per week or are misallocated to non-lab sessions.
+  \item \textbf{Occupancy fragmentation:} rooms stand empty during certain periods while another student group struggles to find a suitable space to study or hold a makeup session.
+  \item \textbf{Cascading schedule fragility:} moving a single session due to a room outage or teacher absence triggers a chain reaction of conflicts across multiple other timetables, forcing administrators to rework schedules manually.
+\end{itemize}
+
+Each assignment depends on several interacting resources and restrictions: the teacher must be available, the student group must be free, the room must be available and well matched in capacity and type, and institutional rules must be respected.
+
+\begin{quote}
+\textbf{Central problem:} How can a university not only generate a conflict-free timetable that respects institutional rules and individual constraints, but also maximize the utilization of its rooms, seats, and laboratories, expose idle capacity and bottlenecks, and adapt schedules quickly without cascading disruptions?
+\end{quote}
+
+\section{Vision}
+The long-term vision is to move from static, blind timetable preparation toward an adaptive \textbf{resource-utilization and scheduling intelligence assistant}. It should produce high-efficiency timetables, quantify seat waste and lab occupancy, help administrators locate available rooms on demand, explain why assignments were chosen or why a model is infeasible, and repair schedules after unexpected changes with minimal disruption.
+
+\section{Project Objectives}
+\begin{enumerate}
+  \item Generate valid academic timetables automatically with zero hard conflicts.
+  \item Prevent teacher, student-group, and room overlaps while respecting room capacity, room type, and availability.
+  \item Minimize seat-capacity waste (avoiding oversized rooms for small groups) and protect scarce specialized laboratories.
+  \item Audit and visualize resource utilization (room/lab occupancy heatmaps, seat fill rates, idle slots, and peak bottlenecks) and enable instant free-room lookup.
+  \item Represent individual teacher preferences with explicit priorities.
+  \item Improve timetable quality using measurable optimization objectives benchmarked against a deterministic baseline.
+  \item Support cascade-safe schedule repair after unexpected changes with minimal disruption.
+  \item Explain scheduling decisions and infeasibility conflicts using grounded solver constraints.
+  \item Import and export data through common spreadsheet formats without modifying existing university systems.
+  \item Run 100\% locally and offline on ordinary hardware without a GPU or cloud access.
+\end{enumerate}
+
+\section{Target Users}
+\begin{description}
+  \item[Department administration] Enters data, defines institutional rules, generates schedules, reviews conflicts, and handles changes.
+  \item[Teachers] Provide availability and scheduling preferences, and consult their schedules.
+  \item[Students] Consult the timetable relevant to their student group.
+  \item[Academic decision-makers] Review quality indicators and reports to understand scheduling efficiency and fairness.
+\end{description}
+
+\section{Alignment with Hackathon Constraints and Evaluation Criteria}
+SCHEDULYX X is explicitly engineered to satisfy all five mandatory constraints of the hackathon and align with every dimension of the jury's evaluation rubric:
+\begin{longtable}{p{3.6cm}p{10cm}}
+\toprule
+\textbf{Hackathon criterion} & \textbf{How SCHEDULYX X addresses it}\\
+\midrule
+Modest hardware (no GPU) & Runs purely on an ordinary laptop CPU using Google OR-Tools CP-SAT; live CPU model, RAM footprint, and solve latency are reported directly in the interface.\\
+Offline operation & 100\% local execution with SQLite and in-process solver; zero external API calls or internet dependency required at runtime.\\
+Open-source / free tools & Built exclusively with open-source libraries (OR-Tools, FastAPI, React, SQLite, openpyxl, Pytest) cited in the README and published under an open license.\\
+Zero-refactoring integration (20\%) & Imports and exports directly through standard Excel/CSV files used by Algerian departments without modifying PROGRES, Moodle, or existing administrative systems.\\
+Safe data (zero real PII) & Uses strictly synthetic and anonymized Algerian LMD department datasets (no real student/teacher names, grades, or contact details).\\
+Live demo resilience (30\%) & Supports four instant UI-driven What-If disruption and stress-test workflows (room closure, teacher unavailability, added session/Excel edit, and infeasible conflict diagnosis) to handle three jury-imposed live test cases without manual code changes.\\
+AI quality \& honesty (15\%) & Justifies Symbolic AI / CP-SAT over neural models, benchmarks against a deterministic greedy baseline, provides assumption-based UNSAT core diagnosis, and explicitly documents known limits.\\
+Clarity (10\%) & Paired with a concise one-page non-technical \texttt{README.md}, a structured two-minute pitch, and grounded plain-language explanations.\\
+\bottomrule
+\caption{Alignment of SCHEDULYX X with hackathon constraints and evaluation criteria}
+\end{longtable}
+
+% ================================================================
+\chapter{Scope and Requirements}
+% ================================================================
+
+\section{Minimum Viable Product (MVP)}
+The MVP demonstrates one complete, lightweight, CSV-first administrative and Hybrid Neuro-Symbolic AI workflow---without heavy multi-user ERP login overhead---delivering five core pillars reliably for live jury testing:
+\begin{enumerate}
+  \item \textbf{CP-SAT Scheduling (Core -- Full Implementation):} Upload synthetic specialty CSVs (capacity-aware alphabetical cohort splitting) and \textit{Fiche de v\oe ux} CSV (with one-click administrator approval gate), validate inputs, and generate a conflict-free timetable via OR-Tools CP-SAT minimizing seat waste ($P_{\mathrm{waste}}$) and gaps, with Group/Teacher/Room views and CSV/Excel export.
+  \item \textbf{Natural Language Constraint Extraction (Core -- Practical Implementation):} Parse teacher/administrator natural-language requests offline into schema-validated JSON constraints awaiting explicit confirmation before entering CP-SAT.
+  \item \textbf{Simple Local RAG over University Documents (Core -- Lightweight Local Version):} Chunk institutional regulation documents, build local embeddings/index, retrieve the most relevant passages with document and page citations, and pass them to a lightweight local model (or direct cited summary)---deliberately avoiding unnecessary Knowledge Graph complexity.
+  \item \textbf{What-If Rescheduling (Core -- Live Scenario):} Trigger live disruptions (room unavailability, teacher unavailability/new constraint, added session, or updated CSV) and repair the schedule with minimal disruption and visual diff highlighting.
+  \item \textbf{Explainable Decisions (Core -- Actual Grounded Implementation):} Generate factual explanations directly from solver assignments and active constraints, accompanied by live hardware telemetry (CPU, RAM, solve time, offline status) and a greedy baseline comparison.
+\end{enumerate}
+
+\textbf{Stretch goal (if time permits):} CP-SAT assumption-based UNSAT core diagnosis beyond pre-solve structural infeasibility checks. \textbf{Deferred post-hackathon:} predictive ML models (never trained without real multi-semester historical data) and advanced multi-campus resource optimization.
+
+\section{Functional Requirements}
+\begin{longtable}{p{1.6cm}p{12cm}}
+\toprule
+\textbf{ID} & \textbf{Requirement}\\
+\midrule
+FR-01 & The system shall allow an administrator to enter or import academic scheduling data via CSV/Excel.\\
+FR-02 & The system shall validate required fields, identifiers, and relationships before optimization.\\
+FR-03 & The system shall represent teacher, group, room, and time-slot availability.\\
+FR-04 & The system shall distinguish mandatory constraints from preferences.\\
+FR-05 & The system shall generate a timetable satisfying all enforced hard constraints.\\
+FR-06 & The system shall display schedules by student group, teacher, and room.\\
+FR-07 & The system shall report solver status accurately (Optimal, Feasible, Infeasible, or Unknown/Timeout).\\
+FR-08 & The system shall export schedules to spreadsheet-compatible formats (Excel/CSV).\\
+FR-09 & The system shall support live what-if scenarios (room unavailability, teacher unavailability or new preference, added session, and spreadsheet edits).\\
+FR-10 & The system shall attempt to minimize changes to unaffected sessions during schedule repair and visually highlight moved vs.\ preserved sessions.\\
+FR-11 & The system shall provide grounded explanations derived directly from solver constraints and assignments.\\
+FR-12 & The system shall allow authorized users to specify individual scheduling preferences with explicit hard or soft priority.\\
+FR-13 & When a model is proven infeasible, the system shall identify a conflicting subset of hard constraints (UNSAT core) and suggest candidate relaxations.\\
+FR-14 & The system shall compute and display a quantitative comparison against a deterministic greedy baseline on the same input dataset.\\
+FR-15 & The system shall display live hardware telemetry (CPU identifier, memory footprint, solve latency, and offline mode indicator) for each run.\\
+FR-16 & The system shall compute and visualize resource-utilization analytics (room/lab occupancy heatmap, seat fill rate, wasted seat-slots, underutilized labs, and peak bottlenecks).\\
+FR-17 & The system shall provide an instant free-room finder recommending the best-fitting available rooms for a requested slot, student count, and room type without disturbing existing classes.\\
+FR-18 & The system shall import synthetic specialty student lists via CSV and automatically split each cohort alphabetically into balanced groups sized to fit available classroom and computer-lab capacities.\\
+FR-19 & The system shall import teacher module wishes (\textit{Fiche de v\oe ux}) via CSV, detect overlapping claims, uncovered modules, and workload imbalances, propose a balanced allocation, and require explicit administrator approval before invoking the timetable solver.\\
+\bottomrule
+\caption{Proposed functional requirements}
+\end{longtable}
+
+\section{Non-Functional Requirements}
+\begin{itemize}
+  \item \textbf{Usability:} the administrative workflow should be understandable to non-programmers (e.g., department heads and faculty staff).
+  \item \textbf{Reliability:} incomplete, contradictory, or malformed input data must be detected cleanly without unhandled crashes during live testing.
+  \item \textbf{Performance and lightweight footprint:} the solver must run on an ordinary laptop CPU without a GPU, operate with a configurable time limit, and report measured runtime and RAM usage.
+  \item \textbf{100\% Offline portability:} the core application must function with weak or no internet connectivity and zero external cloud API dependencies.
+  \item \textbf{Privacy and safe data:} the hackathon prototype must use exclusively synthetic or anonymized datasets and store only scheduling attributes required for optimization.
+  \item \textbf{Explainability:} every assignment rationale, repair diff, and infeasibility report must be grounded in recorded constraints and solver outputs.
+  \item \textbf{Maintainability:} the optimization engine, baseline evaluator, validation layer, API, and user interface must remain cleanly decoupled.
+\end{itemize}
+
+\section{Out of Scope for the Initial MVP}
+The following features are explicitly deferred to avoid jeopardizing core hackathon delivery:
+\begin{itemize}
+  \item \textbf{ML Predictive Analytics (Future):} Predictive models for absences, future bottlenecks, or disruptions---must not be trained without real multi-semester historical data.
+  \item \textbf{Advanced Resource Optimization (Future -- Post-Hackathon):} Multi-campus transport optimization, deep energy/facility modeling, and enterprise-wide capacity planning beyond the core seat-waste penalty and basic utilization dashboard.
+  \item \textbf{Complex Knowledge Graphs:} Policy RAG stays intentionally lightweight (document chunking $\rightarrow$ local embeddings $\rightarrow$ top-$k$ retrieval $\rightarrow$ local answer); a full Knowledge Graph is unnecessary for the MVP.
+  \item \textbf{Multi-user authentication ERP:} Individual teacher login portals, email notifications, and asynchronous messaging (replaced in the MVP by lightweight CSV \textit{Fiche de v\oe ux} upload and a single-screen administrator approval gate).
+  \item \textbf{Multi-Faculty / University-Wide Rollout (Future -- Extensible by Design):} During this 3-day hackathon, SCHEDULYX X targets a single pilot department (Computer Science). Scaling across all university faculties (Science, Engineering, Law, Medicine, Languages, etc.) is explicitly \emph{not} implemented during the hackathon, though the data model and solver are intentionally kept faculty-agnostic to enable straightforward post-hackathon expansion.
+  \item \textbf{Large-scale direct integration} with existing university backend databases (PROGRES/Moodle internals).
+\end{itemize}
+
+% ================================================================
+\chapter{Domain Model and Data Design}
+% ================================================================
+
+\section{Core Entities}
+\begin{description}
+  \item[Specialty / Cohort] An academic level and track (e.g., \texttt{L2 Info}, \texttt{L3 SI}) with an imported synthetic student list to be partitioned alphabetically into balanced groups.
+  \item[Teacher] A person responsible for one or more teaching sessions.
+  \item[Student Group] A cohort partition (e.g., \texttt{L2-G1 [A--D]}) sized to fit available TD/TP room capacities.
+  \item[Room] A teaching space with a capacity, type, and availability.
+  \item[Course] An academic subject or module.
+  \item[Teaching Wish (\textit{Fiche de v\oe ux})] A teacher's ranked declaration of desired modules (\textit{Cours/TD/TP}) and availability, subject to conflict checking and explicit administrator approval.
+  \item[Session] A required teaching activity generated from an approved teaching assignment, linked to a course, teacher, group, duration, and room requirement.
+  \item[Time Slot] A candidate period in the academic week.
+  \item[Preference] A user-declared desirable condition, such as a preferred day or latest finishing time.
+  \item[Constraint] A rule that restricts the set of valid timetable assignments. It may be mandatory or preference-based.
+\end{description}
+
+\section{Illustrative Attributes}
+\begin{longtable}{p{3.2cm}p{10.3cm}}
+\toprule
+\textbf{Entity} & \textbf{Possible attributes}\\
+\midrule
+Specialty / Cohort & cohort\_id, specialty\_name, level, total\_students, split\_policy\\
+Teacher & teacher\_id, name, max\_weekly\_hours, availability, preferred\_days, earliest\_start, latest\_end, maximum\_teaching\_days\\
+Student Group & group\_id, cohort\_id, name, alphabetical\_range, student\_count, availability\\
+Room & room\_id, name, capacity, room\_type, availability\\
+Course & course\_id, cohort\_id, title, course\_code, required\_types (Cours/TD/TP)\\
+Teaching Wish & wish\_id, teacher\_id, course\_id, session\_type, rank, approval\_status (pending/approved/rejected)\\
+Session & session\_id, course\_id, teacher\_id, group\_id, duration, required\_room\_type\\
+Time Slot & slot\_id, day, start\_time, end\_time\\
+Preference & preference\_id, owner\_id, preference\_type, value, priority\\
+\bottomrule
+\caption{Illustrative data attributes}
+\end{longtable}
+
+These attributes are a starting point, not a final database schema. They must be refined after inspecting the faculty's real timetable documents and data conventions.
+
+\section{Input Validation}
+Before the solver is called, the application should check:
+\begin{itemize}
+  \item Every session references an existing course, teacher, and group.
+  \item Every room has a valid capacity and room type.
+  \item Session durations are positive and compatible with the timetable representation.
+  \item Availability values refer to valid days and time periods.
+  \item Required fields are present.
+  \item Identifiers are unique and foreign-key references are valid.
+  \item Duplicate records and contradictory input data are reported.
+  \item The total number of sessions is consistent with the academic input supplied by the administrator.
+\end{itemize}
+
+\section{Suggested Relational Database Tables}
+A relational database is suitable because the main domain objects have clear relationships. A preliminary schema may include:
+\begin{itemize}
+  \item \texttt{cohorts(cohort\_id, specialty\_name, level, total\_students)}
+  \item \texttt{teachers(teacher\_id, name, max\_weekly\_hours, ...)}
+  \item \texttt{student\_groups(group\_id, cohort\_id, name, alphabetical\_range, student\_count, ...)}
+  \item \texttt{rooms(room\_id, name, capacity, room\_type, ...)}
+  \item \texttt{courses(course\_id, cohort\_id, code, title, ...)}
+  \item \texttt{teaching\_wishes(wish\_id, teacher\_id, course\_id, session\_type, rank, status)}
+  \item \texttt{sessions(session\_id, course\_id, teacher\_id, group\_id, duration, ...)}
+  \item \texttt{time\_slots(slot\_id, day, start\_time, end\_time)}
+  \item \texttt{availability(availability\_id, owner\_type, owner\_id, slot\_id, available)}
+  \item \texttt{preferences(preference\_id, teacher\_id, type, value, priority)}
+  \item \texttt{schedule\_runs(run\_id, created\_at, solver\_status, objective\_value)}
+  \item \texttt{assignments(assignment\_id, run\_id, session\_id, room\_id, slot\_id)}
+  \item \texttt{absence\_events(absence\_id, teacher\_id, session\_id, week\_number, justified, reason, makeup\_slot\_id)}
+\end{itemize}
+
+This is a conceptual schema. Actual constraints, indexes, normalization, and data types should be decided during implementation. For future multi-faculty scalability (not implemented in the hackathon MVP), core entities (\texttt{cohorts}, \texttt{rooms}, \texttt{teachers}, \texttt{courses}, \texttt{time\_slots}) can carry an optional \texttt{faculty\_id}/\texttt{department\_id} scope key, while room types and time grids remain entirely CSV-driven rather than hardcoded to Computer Science.
+
+\section{Synthetic Algerian LMD Reference Dataset (CSV Intake Pack)}
+To ensure strict compliance with the hackathon's zero-PII data constraint while mirroring authentic Algerian Computer Science department workflows from day one of the semester, SCHEDULYX X ships with a realistic, fully synthetic CSV intake pack (also downloadable for live jury edits):
+\begin{itemize}
+  \item \textbf{Academic week and time grid:} Sunday through Thursday, five daily 1h30 slots (\texttt{08:00--09:30}, \texttt{09:40--11:10}, \texttt{11:20--12:50}, \texttt{13:00--14:30}, \texttt{14:40--16:10}).
+  \item \textbf{\texttt{students\_cohort.csv} (Synthetic Cohorts):} Example specialties such as \texttt{L2 Info} (100 synthetic students) and \texttt{L3 SI} (100 synthetic students) using strictly fabricated/anonymized student codes and synthetic alphabetical keys---containing zero real personal identities. The Capacity-Aware Splitter partitions each 100-student cohort alphabetically into four balanced groups of 25 students to match the 25-seat \textit{Labo TP} ceiling.
+  \item \textbf{\texttt{fiche\_de\_voeux.csv} (Teacher Wishes \& Human-Aware Constraints):} Synthetic teacher codes (\texttt{T01..T15}) uploaded directly via CSV containing ranked module wishes (\texttt{ALGO1}, \texttt{BDD}, \texttt{SE}, \texttt{COMP}, \texttt{IA}), session types (\textit{Cours/TD/TP}), and individual human-aware scheduling columns: \texttt{max\_teaching\_days} (defaulting to \textbf{2 days/week}, reflecting common Algerian university practice), \texttt{lives\_far} (\texttt{true/false}, a privacy-safe commute indicator without storing any home address), \texttt{earliest\_start}, \texttt{latest\_end}, \texttt{preferred\_days}, \texttt{unavailable\_slots}, and \texttt{priority} (\texttt{hard/soft}). Deliberate wish collisions are included so the administrator approval gate can be demonstrated live.
+  \item \textbf{\texttt{rooms.csv} (Room Inventory):} Amphitheaters (\texttt{Amphi A}, \texttt{Amphi B}, capacity 120--180 for \textit{Cours}), tutorial classrooms (\texttt{Salle TD 1--5}, capacity 35--45 for \textit{TD}), and computer laboratories (\texttt{Labo TP 1--3}, capacity 25--30 for \textit{TP}).
+\end{itemize}
+
+% ================================================================
+\chapter{Constraint-Based Scheduling Model}
+% ================================================================
+
+\section{Why Constraint Programming?}
+University timetabling is a combinatorial optimization problem. Many combinations of session, room, and time assignments are possible, but only a subset satisfy all resource and institutional rules.
+
+Constraint Programming represents decisions as variables, defines valid and invalid combinations through constraints, and searches for assignments satisfying the model. The proposed solver is Google OR-Tools CP-SAT.
+
+\textbf{Important terminology:} CP-SAT is a constraint programming and mathematical optimization solver belonging to the \textbf{Symbolic Artificial Intelligence} paradigm (automated constraint reasoning, propagation, conflict-driven clause learning, and combinatorial search). It is not a trained neural network or statistical machine-learning model. For academic timetabling---where zero hard conflicts, deterministic verifiability, and exact rule adherence are mandatory---symbolic constraint reasoning is scientifically more appropriate, lighter on CPU/RAM, and more auditable than black-box generative models. The project describes this choice transparently rather than making misleading deep-learning claims.
+
+\section{Sets and Decision Variables}
+Let:
+\begin{itemize}
+  \item $S$ be the set of teaching sessions,
+  \item $T$ be the set of candidate time slots,
+  \item $R$ be the set of rooms.
+\end{itemize}
+
+A simple binary assignment variable is:
+\[
+x_{s,t,r}=\begin{cases}
+1 & \text{if session }s\text{ is assigned to time }t\text{ and room }r,\\
+0 & \text{otherwise.}
+\end{cases}
+\]
+
+Each session must be assigned exactly once:
+\[
+\forall s\in S,\qquad \sum_{t\in T}\sum_{r\in R}x_{s,t,r}=1.
+\]
+
+The binary formulation is useful for explaining the model. In an implementation with sessions of different durations, optional interval variables and interval-overlap constraints may be more convenient in CP-SAT.
+
+\section{Hard Constraints}
+Hard constraints are mandatory. A timetable that violates an enforced hard constraint is not considered valid.
+
+\subsection{Every Session Is Scheduled Once}
+Every required session must receive exactly one valid assignment. The implementation must also ensure that a session is not accidentally duplicated during data import.
+
+\subsection{No Teacher Overlap}
+A teacher cannot teach two sessions during overlapping periods. For each teacher, the solver must prevent overlapping assigned intervals.
+
+\subsection{No Student-Group Overlap}
+A student group cannot be required to attend two sessions at the same time. This rule prevents timetable conflicts for students.
+
+\subsection{No Room Double-Booking}
+A physical room cannot host two overlapping sessions.
+
+\subsection{Room Capacity}
+If session $s$ requires $n_s$ seats and room $r$ has capacity $c_r$, then:
+\[
+x_{s,t,r}=1\implies c_r\geq n_s.
+\]
+
+\subsection{Room Type}
+A session requiring a laboratory, computer room, or other specialized space must be assigned to a compatible room.
+
+\subsection{Availability}
+A session must not be assigned outside the availability of its teacher, student group, or room.
+
+\subsection{Duration and Working Periods}
+The full duration of a session must fit within an allowed period. The model must also respect the institution's defined teaching days and daily time boundaries.
+
+\section{Soft Constraints}
+Soft constraints describe preferences. They may be violated when necessary, but each violation contributes a penalty to the objective function.
+
+Potential soft constraints include:
+\begin{itemize}
+  \item \textbf{Minimize seat-capacity waste:} avoid assigning a small group (e.g., 20 students) to an oversized room (e.g., a 100-seat hall) when a better-fitting room is available.
+  \item \textbf{Protect specialized laboratories:} reserve computer labs (\textit{Labos TP}) for lab sessions rather than consuming them with general theory/TD sessions.
+  \item Minimize long gaps between sessions for student groups.
+  \item Distribute sessions across the week rather than concentrating them unnecessarily on a small number of days or peak bottleneck slots.
+  \item Respect preferred teaching days and times.
+  \item Reduce unnecessary room changes.
+  \item Avoid repeatedly assigning undesirable early or late periods to the same person or group.
+  \item Reduce a teacher's number of teaching days when this is a preference rather than a mandatory condition.
+\end{itemize}
+
+\section{Objective Function}
+A general weighted objective can be written as:
+\[
+\min Z=
+ w_1P_{\mathrm{gaps}}+
+ w_2P_{\mathrm{preferences}}+
+ w_3P_{\mathrm{imbalance}}+
+ w_4P_{\mathrm{waste}}+
+ w_5P_{\mathrm{changes}}.
+\]
+Here, each $P$ is a measurable penalty and each $w_i$ is a configurable weight. In particular, the \textbf{seat-capacity waste penalty} explicitly penalizes oversized room assignments:
+\[
+P_{\mathrm{waste}}=\sum_{s\in S}\sum_{t\in T}\sum_{r\in R}x_{s,t,r}\cdot(c_r - n_s),
+\]
+where $c_r \geq n_s$ is already enforced as a hard constraint, so $c_r - n_s \geq 0$ measures the exact number of unused seats for each scheduled session. An additional room-type surcharge can be added whenever a general-purpose session is placed into a specialized laboratory.
+
+Hard constraints must remain enforced independently of these penalties. A high penalty is not a substitute for a mandatory rule.
+
+\section{Hard Constraint or Soft Preference?}
+Consider a teacher who prefers to teach on only two days per week:
+\begin{itemize}
+  \item If the teacher declares the two-day limit mandatory, model it as a hard constraint.
+  \item If the teacher expresses it as a preference, model it as a soft constraint with a penalty.
+  \item If requirements vary between teachers, support a priority setting for each teacher or preference.
+\end{itemize}
+
+The system must not silently convert a mandatory condition into a preference just to obtain a solution. If the hard constraints make the problem infeasible, report that no valid timetable was found and support investigation of the conflicting requirements.
+
+% ================================================================
+\chapter{Human-Aware Scheduling and Personal Preferences}
+% ================================================================
+
+\section{Motivation}
+A timetable can be mathematically conflict-free and still be inconvenient for the people who use it. SCHEDULYX X therefore proposes representing relevant individual scheduling requirements in addition to basic resource conflicts.
+
+\section{Examples of Individual Preferences}
+Examples discussed for this project include:
+\begin{itemize}
+  \item A teacher who lives far away may request not to start teaching at 08:00.
+  \item A teacher may need to leave before a particular time, for example before 17:00.
+  \item A teacher may prefer to teach on only two days per week.
+  \item A teacher may specify preferred arrival times, departure times, or days.
+\end{itemize}
+
+These are examples of explicit, user-declared scheduling conditions. The system must not infer an individual's availability or needs from gender or another demographic characteristic. The individual or an authorized administrator should record the relevant scheduling requirement.
+
+\section{Individual Rules, CSV Upload, and Global Defaults}
+All individual constraints and preferences are uploaded directly through \texttt{fiche\_de\_voeux.csv} (or added via the NLU assistant with confirmation) so administrators never have to enter them one by one. The design supports three clear levels:
+\begin{enumerate}
+  \item \textbf{Global defaults:} department-wide baseline policies---for example, targeting a default \textbf{2-day teaching week} (\texttt{max\_teaching\_days = 2}) for most teachers, and automatically applying commute-friendly boundaries (\texttt{earliest\_start = 09:40}, \texttt{latest\_end = 14:30}, plus higher soft-penalty weight for exceeding 2 teaching days) whenever a teacher is flagged with \texttt{lives\_far = true} in the CSV and has not specified custom hours.
+  \item \textbf{Individual CSV preferences:} explicit per-teacher fields declared in \texttt{fiche\_de\_voeux.csv} (\texttt{max\_teaching\_days}, \texttt{lives\_far}, \texttt{earliest\_start}, \texttt{latest\_end}, \texttt{preferred\_days}, \texttt{unavailable\_slots}, and \texttt{priority}).
+  \item \textbf{Authorized exceptions:} explicit exceptions or overrides approved by the department head with clear priority and audit trail.
+\end{enumerate}
+
+The precedence of global defaults and individual exceptions is transparent: the application displays every effective rule (default vs.\ overridden) to the administrator before optimization.
+
+\section{Privacy by Design}
+The system never stores a teacher's exact home address or personal contact details. Long-commute accommodation relies strictly on a minimal Boolean flag (\texttt{lives\_far = true/false}) and explicit scheduling windows (\texttt{earliest\_start}, \texttt{latest\_end}, \texttt{max\_teaching\_days}) uploaded via anonymized CSV files.
+
+Access to individual preferences should be restricted to authorized users. Personal data should not be sent to external services unless there is an approved purpose and an appropriate basis for doing so. A local deployment reduces dependence on external services, but does not remove the need for access control and secure handling of local data.
+
+% ================================================================
+\chapter{What-If Analysis and Schedule Repair}
+% ================================================================
+
+\section{Motivation}
+A timetable is not static. A room may become unavailable, a teacher may be absent, or a new group may need to be added. Rebuilding the entire timetable manually is time-consuming and may introduce new conflicts.
+
+\section{Proposed Workflow}
+\begin{enumerate}
+  \item Start from an existing valid timetable.
+  \item Record a change, such as making Room R2 unavailable.
+  \item Identify the sessions affected by the change.
+  \item Update the relevant constraints or resource availability.
+  \item Run the solver again, optionally limiting the repair to an appropriate part of the schedule.
+  \item Minimize changes to assignments that do not need to move.
+  \item Present the revised timetable and a summary of modifications.
+\end{enumerate}
+
+\section{Minimal-Disruption Objective}
+Let $a_s^{\mathrm{old}}$ be the previous assignment of session $s$ and $a_s^{\mathrm{new}}$ its new assignment. Define:
+\[
+P_{\mathrm{changes}}=\sum_{s\in S}\mathbf{1}(a_s^{\mathrm{old}}\neq a_s^{\mathrm{new}}),
+\]
+where $\mathbf{1}(\cdot)$ equals 1 when the assignment changed and 0 otherwise.
+
+The repair process can minimize this penalty while satisfying every hard constraint. Different weights may be assigned to different changes if some sessions are more disruptive to move than others (for instance, keeping time slots fixed while changing only the room can carry a lower penalty than changing both time and room).
+
+\section{Demonstration Scenarios for Live Jury Testing}
+To support live, unscripted testing on three jury-imposed cases without manual code intervention, the What-If / Repair interface supports four immediate disruption workflows:
+\begin{enumerate}
+  \item \textbf{Room unavailability:} Mark a room (e.g., \texttt{Labo TP 2} or \texttt{Salle TD 3}) unavailable for a specific slot or the entire week, run minimal-disruption repair, highlight moved vs.\ preserved sessions, and explain each change.
+  \item \textbf{Teacher unavailability or new personal constraint:} Declare a teacher unavailable on a given day or enforce a new mandatory rule (such as \texttt{earliest\_start = 09:40} or \texttt{max\_teaching\_days = 2}), then repair the schedule while preserving unaffected classes.
+  \item \textbf{Added session or live spreadsheet update:} Insert a new session/group or re-upload an edited Excel/CSV sheet, validate it live, and incrementally repair the timetable.
+  \item \textbf{Deliberate infeasibility stress test:} Introduce contradictory hard constraints (e.g., closing too many computer labs simultaneously); instead of crashing or returning an opaque error, SCHEDULYX X extracts an assumption-based UNSAT core naming the exact conflicting constraints and proposes candidate relaxations.
+\end{enumerate}
+
+Every reported number of changed sessions, baseline improvement, and solver runtime comes from an actual execution of the implementation on the local CPU, never from mocked values.
+
+\section{Weekly Absence Logging, Payable-Hours Tracking, and Makeup Rescheduling}
+Once a semester timetable is active, real-world operations inevitably involve weekly teacher absences. Rather than building a sensitive financial payroll system (which would require confidential salary data and duplicate existing administrative accounting tools), SCHEDULYX X connects weekly absence tracking directly to its scheduling and resource-utilization engine through three linked actions:
+\begin{enumerate}
+  \item \textbf{Absence logging with justification status:} For a given week, an administrator can cancel a teacher's missed session and record a structured reason labeled either \texttt{justified} or \texttt{unjustified}.
+  \item \textbf{Effective \& Payable Teaching Hours Summary (CSV Export):} The system automatically updates each teacher's monthly hour ledger---distinguishing scheduled hours, justified absences (no hour deduction), and unjustified absences (deducted from effective/payable hours, e.g., for probationary or part-time/\textit{vacataire} instructors). The resulting summary is exported as a clean CSV/Excel sheet ready for the faculty's administrative/HR office without modifying payroll software or storing monetary salary figures.
+  \item \textbf{Instant Room Release \& Intelligent Makeup Rescheduling (\textit{Rattrapage}):} Canceling the missed session immediately releases its assigned room in the \textbf{Free-Room Finder} so another group can use it instead of leaving it idle, while a one-click \textbf{Schedule Makeup Session} action invokes CP-SAT to propose the earliest conflict-free slot and best-fitting room for the teacher and student group with zero cascading disruption to other classes.
+\end{enumerate}
+
+% ================================================================
+\chapter{Explainability, Solver Status, and Infeasibility}
+% ================================================================
+
+\section{Grounded Explanations}
+The application should explain decisions using facts recorded in the scheduling model. Examples include:
+\begin{itemize}
+  \item ``This session was assigned to Room R3 because the room has sufficient capacity and supports the required room type.''
+  \item ``The session was moved because Room R2 became unavailable.''
+  \item ``The preferred time was not selected because another mandatory availability condition prevented that assignment.''
+\end{itemize}
+
+These explanations should be generated from assignments, constraint records, and solver results. If a language model is later integrated, it must not invent reasons unsupported by the model.
+
+\section{Solver Outcomes}
+The user interface should distinguish the following solver outcomes:
+\begin{description}
+  \item[Optimal] An optimal solution was found for the modeled objective.
+  \item[Feasible] A valid solution was found, but optimality was not established.
+  \item[Infeasible] No solution satisfies the enforced constraints in the current model.
+  \item[Unknown or time limit reached] The solver did not establish feasibility or infeasibility within the available search limit.
+\end{description}
+
+A time limit or unknown result must not be presented as proof that no solution exists.
+
+\section{Infeasibility Diagnosis (Core Checks \& Stretch UNSAT Core)}
+When no valid timetable exists, reporting only ``Infeasible'' is unhelpful to an administrator. SCHEDULYX X structures infeasibility handling in two tiers:
+\begin{enumerate}
+  \item \textbf{Pre-solve structural checks (Core MVP):} Immediate validation catches obvious impossibilities before launching the solver, such as a session with zero compatible rooms (capacity/type mismatch) or a teacher/group with more required sessions than available slots.
+  \item \textbf{CP-SAT Assumption Literals / UNSAT Core (Advanced -- If Time Permits):} If the core schedule allows, a diagnostic pass guards logical hard-rule groups with Boolean assumption literals $a_k$ via \texttt{OnlyEnforceIf($a_k$)} and calls \texttt{AddAssumptions} with \texttt{SufficientAssumptionsForInfeasibility()}, mapping conflicting literals back to human-readable constraint labels alongside candidate relaxations.
+\end{enumerate}
+
+\textbf{Honest limitation:} CP-SAT returns a \emph{sufficient} subset of conflicting assumptions (an UNSAT core), which is not guaranteed to be globally minimal or unique when multiple independent conflicts exist simultaneously. If time constraints prevent shipping the full assumption-based pass, the MVP still guarantees clean \texttt{INFEASIBLE} status reporting and pre-solve structural diagnostics without crashes.
+
+% ================================================================
+\chapter{Hybrid Neuro-Symbolic AI: Offline NLU, Policy RAG, and Analytics}
+% ================================================================
+
+SCHEDULYX X combines four complementary intelligent layers into a \textbf{Hybrid Neuro-Symbolic AI} architecture tailored for modest offline hardware:
+\begin{description}
+  \item[A.\ Natural Language Understanding (NLU)] Converts free-text teacher or administrator requests into schema-validated JSON constraints awaiting explicit human confirmation.
+  \item[B.\ Policy RAG (University Regulations)] Retrieves exact clauses from institutional regulations (working hours, lab usage rules, exam policies) with document and page citations before rules are finalized.
+  \item[C.\ Intelligent Optimization (OR-Tools CP-SAT)] Transforms confirmed constraints into a mathematical constraint program to compute conflict-free, low-waste schedules and minimal-disruption repairs.
+  \item[D.\ Grounded Explainable AI (XAI)] Explains every assignment, repair diff, and infeasibility UNSAT core strictly from verified solver facts---never from ungrounded text generation.
+\end{description}
+
+\section{Natural-Language Constraint Assistant (NLU)}
+Instead of filling ten separate form fields, an authorized teacher or administrator can express scheduling needs in ordinary language (Arabic, French, or English). For example:
+\begin{quote}
+``I cannot teach Tuesday morning, I prefer to group all my sessions into at most two days, and I do not want classes after 16:00.''
+\end{quote}
+
+The NLU component translates supported requests into structured JSON proposals without ever bypassing the optimization engine. Its safe processing pipeline is:
+\begin{enumerate}
+  \item Receive the user's text alongside the target \texttt{teacher\_id} or resource.
+  \item Extract one or more structured constraints with explicit \texttt{hard} or \texttt{soft} priority.
+  \item Validate the extracted payload strictly against a \texttt{Pydantic} JSON schema.
+  \item Present the parsed constraints to the teacher or administrator for mandatory \textbf{Confirm / Edit / Reject} review.
+  \item Persist confirmed constraints and pass them into the CP-SAT solver.
+\end{enumerate}
+
+\textbf{Lightweight 100\% Offline Execution (No GPU):} To strictly respect the hackathon's offline and modest-hardware rules, SCHEDULYX X avoids cloud LLM APIs and heavy 7B+ models. Instead, it uses a \textbf{hybrid lightweight NLU strategy}: a fast deterministic multilingual parser (French/English/Arabic patterns, $< 10\text{ ms}$ on CPU, zero extra RAM, zero hallucination) as the guaranteed primary engine, optionally paired with a tiny 4-bit quantized local model (e.g., \texttt{Qwen2.5-0.5B/1.5B-Instruct} GGUF via \texttt{llama.cpp}) with automatic fallback to the deterministic parser. Unsupported or ambiguous sentences are explicitly flagged for manual confirmation rather than guessed.
+
+\section{Example Multi-Constraint Structured Output}
+The following JSON illustrates how a single natural-language request is extracted into multiple typed constraints before human confirmation:
+\begin{lstlisting}[caption={Illustrative multi-constraint NLU extraction awaiting user confirmation}]
+{
+  "teacher_id": "T015",
+  "confirmed": false,
+  "constraints": [
+    {
+      "type": "unavailable",
+      "day": "Tuesday",
+      "period": "Morning",
+      "priority": "hard"
+    },
+    {
+      "type": "maximum_teaching_days",
+      "value": 2,
+      "priority": "soft"
+    },
+    {
+      "type": "latest_end_time",
+      "value": "16:00",
+      "priority": "soft"
+    }
+  ]
+}
+\end{lstlisting}
+
+\section{Retrieval-Augmented Generation (RAG) for University Regulations}
+University departments operate under dozens of institutional documents: study regulations, administrative decrees, laboratory usage rules, official working hours, and exam organization guidelines. Before approving a constraint or answering an operational question (e.g., \textit{``Can a TP session be scheduled after 16:00?''}), an administrator can query a local \textbf{Policy RAG} module that retrieves the exact supporting clauses together with their \textbf{source document name and page/article reference}.
+
+\textbf{RAG is not the timetable solver.} Retrieval grounds administrative decisions in official documents; Google OR-Tools CP-SAT performs the actual mathematical scheduling. No retrieved passage becomes an active solver rule without explicit administrator confirmation.
+
+\section{Lightweight Offline RAG Pipeline}
+To remain 100\% offline, fast on an ordinary laptop CPU, and straightforward to build within 48 hours, the Policy RAG pipeline stays deliberately simple---no Knowledge Graph or heavy vector server is required:
+\begin{enumerate}
+  \item Collect public or synthetic university regulation documents (PDF/TXT).
+  \item Split the documents into clean, overlapping text chunks while preserving metadata (\texttt{document\_name}, \texttt{page}, \texttt{article}).
+  \item Generate local embeddings (e.g., compact offline multilingual ONNX MiniLM $\approx 120\text{ MB}$, paired with fast \texttt{BM25} lexical matching as a zero-overhead fallback) and store them in a simple local index.
+  \item Retrieve the top-$k$ relevant passages for the administrator's question.
+  \item Pass the retrieved passages to a lightweight local model (or display a grounded extractive response) alongside the verbatim excerpt, document title, and page citation so the administrator can verify and optionally confirm a corresponding solver rule.
+\end{enumerate}
+
+\textbf{Delivery discipline:} Simple local RAG and practical NLU are core MVP deliverables, kept strictly decoupled from the CP-SAT solver so neither component can introduce invalid schedules or runtime instability.
+
+\section{Strict Guardrails on Language Models}
+Any lightweight language component integrated into SCHEDULYX X must never:
+\begin{itemize}
+  \item Decide whether a timetable is valid or conflict-free.
+  \item Replace or override the CP-SAT constraint solver.
+  \item Inject a constraint into the solver without JSON schema validation and explicit human confirmation.
+  \item Claim that a university policy exists without displaying the verbatim source passage and page citation.
+  \item Fabricate scheduling explanations that contradict the actual solver assignments or UNSAT core.
+\end{itemize}
+
+\section{Role of Machine Learning: Pragmatic, Data-Driven Scope}
+Machine learning is deliberately \emph{not} added merely to inflate the technology list. Without multi-semester historical records, training predictive models would produce unvalidated noise. Accordingly:
+\begin{itemize}
+  \item \textbf{In the MVP (Descriptive Resource Analytics):} Exact deterministic analytics identify high-demand rooms, peak bottleneck slots, seat-capacity waste, and underutilized laboratories directly from live timetable runs.
+  \item \textbf{Future Direction (Predictive ML):} Once a department accumulates sufficient historical timetable and disruption logs across multiple semesters, lightweight tabular ML models can be trained and rigorously evaluated to forecast room bottlenecks, chronic underutilization patterns, and recurring scheduling conflicts.
+\end{itemize}
+
+% ================================================================
+\chapter{System Architecture and Technology Stack}
+% ================================================================
+
+\section{High-Level Architecture}
+The proposed application follows a modular local architecture:
+\begin{enumerate}
+  \item \textbf{Frontend:} provides data entry, timetable visualization, preference management, and reports.
+  \item \textbf{Backend API:} validates requests, manages data, starts solver runs, and returns results.
+  \item \textbf{Optimization engine:} builds and solves the CP-SAT timetable model.
+  \item \textbf{Database:} stores academic entities, preferences, schedule runs, and assignments.
+  \item \textbf{Import/export layer:} reads spreadsheet data and exports generated schedules.
+  \item \textbf{Optional language layer:} proposes structured constraints or retrieves policy passages.
+\end{enumerate}
+
+\section{Technology Stack}
+\begin{longtable}{p{3.1cm}p{3.5cm}p{6.5cm}}
+\toprule
+\textbf{Layer} & \textbf{Proposed technology} & \textbf{Responsibility}\\
+\midrule
+Optimization & Python + Google OR-Tools CP-SAT & Constraint modeling, timetable generation, and repair optimization.\\
+Backend & Python + FastAPI & Data validation, API endpoints, solver orchestration, and result delivery.\\
+Frontend & React + TypeScript & Administrative interface and timetable views.\\
+Database & SQLite for MVP & Local persistence for academic data, preferences, runs, and assignments.\\
+Data import/export & CSV / Excel (\texttt{openpyxl}, \texttt{pandas}) & Load existing faculty spreadsheets and export timetables.\\
+Offline NLU \& Policy RAG & Deterministic Multilingual Parser + \texttt{BM25} / optional ONNX MiniLM / \texttt{llama.cpp} & Parse natural-language requests into schema-validated JSON and retrieve cited regulation passages 100\% offline.\\
+Telemetry \& Baseline & \texttt{psutil} + Greedy Heuristic Baseline & Measure live CPU/RAM/latency metrics and compare CP-SAT against a deterministic baseline.\\
+Testing & Pytest; frontend tests as appropriate & Verify validation, model constraints, UNSAT diagnosis, NLU/RAG guardrails, API behavior, and workflows.\\
+\bottomrule
+\caption{Proposed technology stack}
+\end{longtable}
+
+The stack is a proposal and can be adjusted to the team's existing skills and the hackathon environment. SQLite is sufficient for a local prototype; a larger deployment may later use PostgreSQL.
+
+\section{Processing Pipeline (Hybrid Neuro-Symbolic Flow)}
+\begin{figure}[H]
+\centering
+\fbox{\begin{minipage}{0.92\textwidth}
+\centering
+\textbf{Stage 1: CSV Intake (\texttt{students\_cohort.csv}, \texttt{rooms.csv}, \texttt{courses.csv}) $\rightarrow$ Capacity-Aware Alphabetical Splitter}\\[0.12cm]
+$\Downarrow$\\[0.12cm]
+\textbf{Stage 2: \textit{Fiche de v\oe ux} CSV + Natural-Language Requests (Offline NLU) + Policy RAG (Cited Regulations)}\\[0.12cm]
+$\Downarrow$\\[0.12cm]
+\textbf{Constraint Schema Validation, Conflict Check \& Mandatory Administrator Approval Gate}\\[0.12cm]
+$\Downarrow$\\[0.12cm]
+\textbf{Stage 3: OR-Tools CP-SAT Optimization (Hard Rules + $P_{\mathrm{waste}}$ + Soft Preferences)}\\[0.12cm]
+$\Downarrow$\\[0.12cm]
+\textbf{UNSAT Core Diagnosis (if infeasible) / Cascade-Safe Minimal-Disruption What-If Repair}\\[0.12cm]
+$\Downarrow$\\[0.12cm]
+\textbf{SCHEDULYX X Dashboard: Grounded Explanations, Resource Utilization Audit, Baseline \& Telemetry}
+\end{minipage}}
+\caption{End-to-end Hybrid Neuro-Symbolic SCHEDULYX X processing pipeline}
+\end{figure}
+
+Every rule proposed by the NLU assistant or retrieved by Policy RAG passes through explicit schema validation and human confirmation before entering the CP-SAT solver.
+
+\section{Suggested Backend Modules}
+A modular backend could be organized as follows:
+\begin{itemize}
+  \item \texttt{api/}: FastAPI routers and request/response schemas.
+  \item \texttt{models/}: database models and domain entities.
+  \item \texttt{schemas/}: validated API data structures.
+  \item \texttt{services/importer.py}: CSV/Excel parsing and normalization.
+  \item \texttt{services/cohort\_splitter.py}: capacity-aware alphabetical splitting of specialty student CSVs into balanced groups.
+  \item \texttt{services/voeux\_approval.py}: \textit{Fiche de v\oe ux} conflict/coverage detection, balanced charge suggestion, and administrator approval gate.
+  \item \texttt{services/nlu\_parser.py}: offline multilingual constraint extraction (deterministic parser + optional quantized local LLM fallback) with strict \texttt{Pydantic} schema validation.
+  \item \texttt{services/policy\_rag.py}: local offline retrieval (\texttt{BM25} / optional ONNX embeddings) over university regulation documents returning verbatim excerpts with document and page citations.
+  \item \texttt{services/validation.py}: input and relationship validation.
+  \item \texttt{solver/model.py}: CP-SAT variables and hard constraints.
+  \item \texttt{solver/objectives.py}: soft penalties (including $P_{\mathrm{waste}}$) and weighted objective function.
+  \item \texttt{solver/repair.py}: what-if disruptions and minimal-disruption re-optimization.
+  \item \texttt{solver/diagnostics.py}: CP-SAT assumption literals and UNSAT core extraction.
+  \item \texttt{solver/baseline.py}: deterministic greedy baseline scheduler for objective benchmarking.
+  \item \texttt{services/explanations.py}: grounded explanation and repair-diff generation.
+  \item \texttt{services/utilization.py}: room/lab occupancy heatmap, seat fill rate, capacity-waste audit, bottleneck detection, and free-room finder.
+  \item \texttt{services/telemetry.py}: local CPU, peak RAM (\texttt{psutil}), and runtime instrumentation.
+  \item \texttt{services/exporter.py}: Excel/CSV timetable and group-list export.
+  \item \texttt{tests/}: unit, integration, UNSAT core, NLU/RAG, and solver regression tests.
+\end{itemize}
+
+\section{Suggested API Endpoints}
+The endpoint list below is a design proposal; endpoint names and payloads may change during implementation.
+\begin{longtable}{p{2cm}p{4.3cm}p{6.9cm}}
+\toprule
+\textbf{Method} & \textbf{Endpoint} & \textbf{Purpose}\\
+\midrule
+POST & \texttt{/api/import} & Import and validate CSV/Excel datasets (rooms, courses, cohorts, wishes).\\
+POST & \texttt{/api/cohorts/split} & Split uploaded specialty student CSVs alphabetically according to room/lab capacities.\\
+GET & \texttt{/api/voeux} & List imported teacher module wishes alongside conflict and workload alerts.\\
+POST & \texttt{/api/voeux/approve} & Approve and lock the pedagogical load (\textit{Chef de d\'epartement} gate) to generate sessions.\\
+POST & \texttt{/api/nlu/parse} & Parse a natural-language preference/disruption request into schema-validated JSON awaiting confirmation.\\
+POST & \texttt{/api/rag/query} & Retrieve relevant university regulation passages with document and page citations.\\
+GET & \texttt{/api/teachers} & List teachers and approved workloads.\\
+GET & \texttt{/api/rooms} & List rooms and their properties.\\
+GET & \texttt{/api/preferences} & Retrieve authorized preference records.\\
+POST & \texttt{/api/preferences} & Create a confirmed preference.\\
+POST & \texttt{/api/schedules/generate} & Start a timetable generation run from approved sessions.\\
+GET & \texttt{/api/schedules/\{run\_id\}} & Retrieve a solver run and its timetable.\\
+POST & \texttt{/api/schedules/\{run\_id\}/repair} & Run a minimal-disruption repair scenario against an existing timetable.\\
+GET & \texttt{/api/schedules/\{run\_id\}/benchmark} & Compare the CP-SAT run against the deterministic greedy baseline.\\
+GET & \texttt{/api/schedules/\{run\_id\}/utilization} & Return room/lab occupancy heatmap, seat fill rate, wasted seats, and bottlenecks.\\
+GET & \texttt{/api/schedules/\{run\_id\}/free-rooms} & Find best-fitting available rooms for a slot, group size, and room type.\\
+POST & \texttt{/api/absences} & Log a weekly teacher absence (\texttt{justified/unjustified} + reason), release the room, and optionally propose a CP-SAT makeup slot.\\
+GET & \texttt{/api/absences/summary} & Export monthly scheduled vs.\ effective/payable teaching hours per teacher (CSV/JSON).\\
+GET & \texttt{/api/schedules/\{run\_id\}/export} & Export a timetable and group rosters to Excel/CSV.\\
+GET & \texttt{/api/system/telemetry} & Return local hardware specs (CPU, RAM usage, offline status).\\
+\bottomrule
+\caption{Illustrative API endpoints}
+\end{longtable}
+
+\section{Extensibility to All University Faculties (By Design, Post-Hackathon)}
+Although the hackathon prototype focuses strictly on a single Computer Science department pilot, SCHEDULYX X is architected so it can scale across all faculties of an Algerian university after the hackathon without rewriting the core engine:
+\begin{itemize}
+  \item \textbf{Domain-agnostic, CSV-driven configuration:} Room types (\texttt{Amphi}, \texttt{Salle TD}, \texttt{Labo TP}, \texttt{Labo Chimie}, \texttt{Atelier}, \texttt{Salle Langues}, etc.), session durations, and weekly slot grids are loaded from configuration/CSV rather than hardcoded to Computer Science.
+  \item \textbf{Multi-tenant scoping ready:} Adding optional \texttt{faculty\_id} and \texttt{department\_id} attributes cleanly isolates each faculty's schedules while allowing optional shared-campus room pools (e.g., central amphitheaters) in future releases.
+  \item \textbf{Modular persistence and solver decoupling:} Separating the optimization engine from SQLite persistence enables a seamless transition to PostgreSQL and multi-department concurrency after the hackathon.
+\end{itemize}
+\textbf{Hackathon boundary:} Multi-faculty orchestration and cross-faculty room sharing are \emph{not} implemented during this 3-day sprint; the architectural discipline ensures zero extra hackathon complexity while demonstrating long-term institutional viability to the faculty leadership.
+
+% ================================================================
+\chapter{User Interface and Main Workflows}
+% ================================================================
+
+\section{Proposed Application Pages}
+\begin{enumerate}
+  \item \textbf{Stage 1 -- CSV Intake \& Smart Cohort Splitter:} upload synthetic specialty CSVs (e.g., 100 students in \texttt{L2 Info}, 100 in \texttt{L3 SI}), preview capacity-aware alphabetical groups (\texttt{G1: A--D (25)}, \dots), and verify room/course validation.
+  \item \textbf{Stage 2 -- \textit{Fiche de v\oe ux} \& Admin Approval:} upload or adjust teachers' module/time wishes, review automatic conflict/uncovered-module alerts and balanced-charge suggestions, and click \textbf{Approve \& Lock Pedagogical Load}.
+  \item \textbf{Stage 3 -- Generate \& Timetable Results:} run CP-SAT on the approved load, inspect solver status and grounded explanations, and browse Group, Teacher, and Room views.
+  \item \textbf{What-If / Repair:} trigger quick live disruptions (room closure, teacher unavailability/new rule, added session, or conflict stress test), rerun optimization, and inspect a color-coded diff highlighting moved vs.\ preserved sessions.
+  \item \textbf{Reports, Utilization \& Benchmark:} display validation results, soft-constraint penalties, a \textbf{Resource Utilization Audit} (day $\times$ slot occupancy heatmap, seat fill rate, wasted-seat breakdown, underutilized lab alerts, peak bottlenecks, and an instant Free-Room Finder), schedule stability after repair, and a side-by-side comparison of CP-SAT versus the deterministic greedy baseline.
+\end{enumerate}
+
+A persistent \textbf{Live Telemetry Bar} in the application header displays measured execution metrics for the current machine---CPU identifier, active RAM usage (MB), latest solve runtime (ms), hard-conflict count, and a \texttt{100\% Offline} status badge.
+
+\section{Timetable Views}
+The same assignment data should support several views:
+\begin{itemize}
+  \item \textbf{Student-group view:} what each group attends throughout the week.
+  \item \textbf{Teacher view:} each teacher's assigned sessions and available periods.
+  \item \textbf{Room view:} room occupancy and unused periods.
+\end{itemize}
+
+\section{Important UI Feedback}
+The application should make the following states clear:
+\begin{itemize}
+  \item Data is valid and ready for solving.
+  \item Some imported records require correction.
+  \item The solver found an optimal or feasible timetable.
+  \item The solver proved the current model infeasible.
+  \item The solver reached its time limit without proving feasibility or infeasibility.
+  \item A repair run changed specified sessions and preserved others.
+\end{itemize}
+
+% ================================================================
+\chapter{Testing and Evaluation}
+% ================================================================
+
+\section{Testing Strategy}
+The system should be tested at several levels.
+\begin{description}
+  \item[Unit tests] Validate individual functions such as time parsing, capacity checks, preference validation, and penalty calculations.
+  \item[Model tests] Construct small artificial scheduling cases with known expected outcomes.
+  \item[Integration tests] Verify that imported data reaches the solver correctly and that solver results are stored and returned correctly.
+  \item[Workflow tests] Test the full journey from import to generation, display, repair, and export.
+  \item[Regression tests] Keep previously solved examples to ensure that later changes do not reintroduce known conflicts.
+\end{description}
+
+\section{Essential Test Cases}
+\begin{longtable}{p{1.5cm}p{10.8cm}}
+\toprule
+\textbf{ID} & \textbf{Test scenario and expected behavior}\\
+\midrule
+T-01 & Two sessions require the same teacher at the same time. The solver must avoid the overlap.\\
+T-02 & Two sessions require the same student group at the same time. The solver must avoid the overlap.\\
+T-03 & Two sessions are assigned to the same room at overlapping times. The solver must avoid double-booking.\\
+T-04 & A room is smaller than the required group size. The solver must not assign that room.\\
+T-05 & A course requires a laboratory. An incompatible room must not be selected.\\
+T-06 & A teacher is unavailable during a period. The solver must not schedule that teacher then.\\
+T-07 & A teacher has a soft preference for no early start. The objective should penalize an early assignment when a better feasible alternative exists.\\
+T-08 & A teacher has a mandatory latest finishing time. The solver must enforce it.\\
+T-09 & The supplied hard constraints are contradictory. The application must report \texttt{INFEASIBLE} (never display an invalid timetable) and return an assumption-based UNSAT core naming conflicting constraints.\\
+T-10 & A room becomes unavailable after generation. A repair run should seek a valid schedule while minimizing unnecessary changes.\\
+T-11 & A teacher becomes unavailable on a specific day or adds a mandatory earliest-start rule. The repair engine restores validity with minimal disruption and grounded explanations.\\
+T-12 & A new session or edited Excel dataset is uploaded live. Validation succeeds cleanly and incremental repair preserves unaffected assignments.\\
+T-13 & The deterministic greedy baseline and CP-SAT run on the same synthetic Algerian LMD dataset. Both report reproducible metrics (hard conflicts, seat fill rate, wasted seats, student gaps, preference penalties, runtime, and RAM).\\
+T-14 & A 20-student session can fit in either a 30-seat classroom or a 100-seat hall. With $P_{\mathrm{waste}}$ active, CP-SAT selects the 30-seat room to minimize wasted seats.\\
+T-15 & A specialty CSV containing 100 synthetic students is uploaded with a 25-seat computer-lab limit. The cohort splitter produces 4 alphabetically ordered balanced groups of 25 students.\\
+T-16 & A \textit{Fiche de v\oe ux} CSV contains two teachers claiming the same module and one uncovered module. The approval service flags both issues and blocks schedule generation until the administrator resolves and approves the load.\\
+T-17 & A natural-language request (\textit{``Unavailable Tuesday morning, max 2 days, no classes after 16:00''}) is parsed offline into schema-validated JSON with \texttt{confirmed: false} and rejected from the solver until explicitly confirmed.\\
+T-18 & A policy query (\textit{``Can a TP be scheduled after 16:00?''}) returns the verbatim matching regulation clause together with its source document name and page reference offline.\\
+\bottomrule
+\caption{Core model test cases}
+\end{longtable}
+
+\section{Evaluation Metrics}
+The following metrics can be measured on actual test datasets:
+\begin{itemize}
+  \item Number of hard-constraint violations in the returned timetable (target: zero for a timetable labeled valid).
+  \item Solver status: optimal, feasible, infeasible, or unknown.
+  \item Runtime and peak memory usage.
+  \item \textbf{Seat fill rate} ($\sum n_s / \sum c_{r(s)}$) and \textbf{total wasted seat-slots} ($\sum (c_{r(s)} - n_s)$).
+  \item \textbf{Room and specialized-lab occupancy rates} (hours used / total available weekly hours), plus peak vs.\ off-peak load imbalance.
+  \item Number and total duration of student-group gaps.
+  \item Number of preference violations and their weighted penalty.
+  \item \textbf{Schedule stability rate during repair} ($1 - P_{\mathrm{changes}}/|S|$) and number of assignments moved.
+  \item Time needed to import and validate a dataset.
+\end{itemize}
+
+No performance result should be claimed until it has been measured on a disclosed dataset and hardware configuration. Any numbers shown in a prototype interface must be labeled as sample data if they are not measured results.
+
+\section{Baseline Comparison}
+To provide an objective, measurable evaluation of the optimization approach, SCHEDULYX X includes a built-in \textbf{deterministic greedy baseline} (ordering sessions by most-constrained resource first and assigning the earliest locally valid room and time slot). Both the greedy baseline and the CP-SAT solver are executed on the exact same synthetic Algerian LMD dataset under identical hard rules. The Reports page displays their measured side-by-side results across:
+\begin{itemize}
+  \item Number of unscheduled sessions or hard conflicts.
+  \item Seat fill rate (\%) and total wasted seat-slots (e.g., avoiding 20-student sessions in 100-seat halls).
+  \item Room and specialized computer-lab occupancy efficiency and peak bottlenecks.
+  \item Total student-group gaps and soft preference penalty score.
+  \item Solve runtime (ms) and peak RAM usage (MB).
+  \item Schedule stability rate (\%) and number of disrupted sessions when repairing a room or teacher outage.
+\end{itemize}
+All comparisons report real measured values on the disclosed hardware and acknowledge trade-offs transparently (for example, the greedy baseline runs faster on trivial inputs but degrades sharply in gaps, preference satisfaction, and feasibility under tight constraints).
+
+% ================================================================
+\chapter{Privacy, Security, and Operational Considerations}
+% ================================================================
+
+\section{Data Minimization}
+Collect only fields required for academic scheduling. Avoid storing sensitive personal details such as exact home addresses when an earliest-start or latest-finish preference is sufficient.
+
+\section{Access Control}
+In a multi-user deployment, roles should distinguish administrative operations from ordinary timetable viewing. Individual teacher preferences should be visible only to roles that need them for scheduling administration.
+
+\section{Local-First Operation}
+The proposed MVP should run locally. This allows the team to demonstrate the project without requiring a hosted service, external API, or GPU. Optional language-model and embedding components should be disabled by default unless their runtime and privacy implications are understood.
+
+\section{Auditability}
+For each schedule run, retain useful metadata such as the input dataset version, active constraint configuration, solver status, objective value (when available), timestamp, and resulting assignments. This helps administrators understand how a timetable was produced and reproduce a run when necessary.
+
+% ================================================================
+\chapter{Implementation Roadmap and Team Organization}
+% ================================================================
+
+\section{Three-Day Hackathon Plan and Mandatory Deliverables}
+The schedule below aligns directly with the official hackathon timeline (\textbf{Thursday, November 26} launch through \textbf{Saturday, November 28 at midnight} final Git submission, and \textbf{Sunday, November 29 at 11:00} finale). As required by the competition rules, a Git repository with read-only jury access is created on Day 1 and updated with at least one commit per day.
+
+\subsection*{Day 1 (Thursday, Nov 26): CSV Intake, Core CP-SAT Solver, and Grounded Explanations}
+\begin{itemize}
+  \item Initialize the Git repository (read-only access granted to the jury) and push the initial commit.
+  \item Create the synthetic anonymized Algerian LMD CSV intake pack (\texttt{students\_cohort.csv}, \texttt{fiche\_de\_voeux.csv}, \texttt{rooms.csv}, \texttt{courses.csv}) plus sample university regulation documents for local RAG.
+  \item Implement \texttt{cohort\_splitter.py}, \texttt{voeux\_approval.py}, and \texttt{validation.py}.
+  \item Implement the full core CP-SAT model (\texttt{model.py}, \texttt{objectives.py} with $P_{\mathrm{waste}}$), live What-If minimal-disruption repair (\texttt{repair.py}), grounded explanations (\texttt{explanations.py}), and greedy baseline (\texttt{baseline.py}).
+  \item Verify core solver tests \texttt{T-01} through \texttt{T-16} with \texttt{pytest}.
+\end{itemize}
+
+\subsection*{Day 2 (Friday, Nov 27): Practical NLU, Simple Local RAG, FastAPI, and React UI}
+\begin{itemize}
+  \item Implement practical offline Natural Language Constraint Extraction (\texttt{nlu\_parser.py}) with strict \texttt{Pydantic} schema validation and confirmation workflow, and verify \texttt{T-17}.
+  \item Implement simple local Policy RAG (\texttt{policy\_rag.py}: chunk $\rightarrow$ local embeddings $\rightarrow$ retrieve $\rightarrow$ local grounded answer with document/page citations, no Knowledge Graph), and verify \texttt{T-18}.
+  \item Connect all core services and \texttt{psutil} telemetry to FastAPI and SQLite; build the React UI (CSV Cohort Splitter, \textit{Fiche de v\oe ux} Approval, NLU Request Box, Policy RAG Panel, Group/Teacher/Room Timetables, Live What-If Repair Diff, Utilization Summary, Baseline Comparison, and Live Telemetry Bar).
+  \item Implement CSV/Excel export and push Day 2 progress commits to Git.
+\end{itemize}
+
+\subsection*{Day 3 (Saturday, Nov 28 -- Deadline Midnight): Hardening, Optional UNSAT Core, and Deliverables}
+\begin{itemize}
+  \item Stress-test the complete offline workflow (airplane mode) on three live jury scenarios (room closure, teacher NLU constraint + repair, CSV edit / policy check) to ensure zero crashes.
+  \item \textbf{Stretch goal (if time permits):} enable CP-SAT assumption-based UNSAT core diagnosis (\texttt{diagnostics.py}) for conflicting hard constraints.
+  \item Measure and record exact hardware specs (CPU, RAM, model/dependency footprint, solve times, and baseline improvement).
+  \item Write the concise \textbf{one-page non-technical \texttt{README.md}} at the repository root (keeping this full technical specification in \texttt{docs/}), citing all open-source libraries and the open license.
+  \item Record the \textbf{two-minute demonstration video} and finalize all commits before Saturday, November 28 at 23:59.
+\end{itemize}
+
+\section{Suggested Team Responsibilities}
+The project team is OUTLIERS, with Khalil Latreche and Mohamed Islam Hadibi. A possible division of responsibilities is:
+\begin{itemize}
+  \item \textbf{Khalil:} technical direction, optimization model, hard/soft constraint design, solver testing, and technical documentation.
+  \item \textbf{Mohamed Islam:} backend/frontend integration, data workflow, timetable presentation, and demonstration preparation.
+\end{itemize}
+
+This is only a suggested allocation. The final division should reflect each teammate's strongest skills and current workload. Both teammates should understand the main architecture and be able to explain the central optimization model.
+
+\section{Feature Prioritization Matrix}
+To keep the 48-hour build focused, realistic, and verifiable, every feature is assigned an explicit priority tier and implementation decision:
+
+\begin{longtable}{p{5.2cm}p{2.6cm}p{5.4cm}}
+\toprule
+\textbf{Feature} & \textbf{Priority} & \textbf{Implementation Decision}\\
+\midrule
+CP-SAT Scheduling (with CSV intake \& approval) & Core & Full implementation.\\
+Natural Language Constraint Extraction & Core & Practical offline implementation with schema validation and confirmation.\\
+RAG over University Documents & Core & Simple local version (chunk $\rightarrow$ embeddings $\rightarrow$ retrieve $\rightarrow$ local answer; no Knowledge Graph).\\
+What-If Rescheduling & Core & Live minimal-disruption scenario.\\
+Explainable Decisions & Core & Actual grounded explanations from solver facts.\\
+UNSAT Core Diagnosis & Advanced & Stretch goal if time permits (pre-solve structural checks remain in Core).\\
+Weekly Absence, Payable Hours \& Makeup Rescheduling & Advanced & Lightweight extension atop What-If (hour ledger CSV export + room release + CP-SAT makeup slot; no monetary payroll).\\
+ML Predictive Analytics & Future & Do not train any predictive model without real historical data.\\
+Advanced Resource Optimization & Future & Post-hackathon extension (basic capacity-fit $P_{\mathrm{waste}}$ and occupancy view remain in Core).\\
+Multi-Faculty University Scaling & Future (By Design) & Architecture kept faculty-agnostic via CSV-driven config; \emph{not} implemented during the hackathon.\\
+\bottomrule
+\caption{Finalized feature prioritization matrix for SCHEDULYX X}
+\end{longtable}
+
+% ================================================================
+\chapter{Risks, Limitations, and Mitigation}
+% ================================================================
+
+\begin{longtable}{p{3.1cm}p{4.2cm}p{5.3cm}}
+\toprule
+\textbf{Risk} & \textbf{Potential impact} & \textbf{Mitigation}\\
+\midrule
+Incomplete or inconsistent faculty data & The solver may fail or produce misleading results. & Validate imports, report missing data, and test with a reviewed sample dataset.\\
+Too many constraints for available time & The model may be difficult to debug or infeasible. & Implement core hard constraints first and add preferences incrementally.\\
+Unclear hard/soft priorities & The system may violate a condition users consider mandatory. & Make priority explicit and require confirmation before solving.\\
+Overly ambitious NLP/RAG scope & Core scheduling may remain unfinished. & Treat language and retrieval features as optional extensions.\\
+Solver time limit & The system may not find or prove a solution in time. & Report the exact status and time limit; test model size and improve formulation.\\
+Unreliable claims in the demo & The solution may appear stronger than the implementation supports. & Use measured results, label mock data, and disclose current limitations.\\
+Exposure of personal preference data & Loss of trust or privacy. & Minimize data, restrict access, and prefer local processing.\\
+\bottomrule
+\caption{Project risks and proposed mitigations}
+\end{longtable}
+
+\section{Known Technical Limitations}
+\begin{itemize}
+  \item Constraint optimization can become computationally demanding as the model grows.
+  \item A feasible timetable is not automatically a high-quality timetable; soft constraints and weights require validation with users.
+  \item A solver can only enforce rules that have been represented correctly in the model.
+  \item A language model may misinterpret free-form instructions; structured validation and human confirmation are essential.
+  \item Predictive analytics depends on historical data quality and quantity.
+\end{itemize}
+
+% ================================================================
+\chapter{Demonstration and Presentation Strategy}
+% ================================================================
+
+\section{Recommended Two-Minute Pitch and Live Demo Narrative}
+The hackathon presentation follows the required structure (\textbf{Problem $\rightarrow$ Approach $\rightarrow$ Functional Live Demo}) with a \textbf{2-minute pitch} accessible to a non-computer-scientist, followed by live execution on \textbf{three jury-imposed test cases}:
+\begin{enumerate}
+  \item \textbf{0:00--0:30 (Problem):} Open with the core insight---universities do not merely lack rooms; they lack visibility into how their resources are used: a 100-seat hall holding 20 students, computer labs sitting idle most of the week, empty rooms while another group has nowhere to study, and a single session change cascading into multiple broken timetables.
+  \item \textbf{0:30--1:05 (Approach \& Lightweight AI):} Explain the three-stage CSV workflow---(1) upload specialty student CSVs and auto-split alphabetically to fit real lab capacities, (2) upload \textit{Fiche de v\oe ux} CSV, resolve module conflicts, and lock with one-click Department Head approval, and (3) run 100\% offline OR-Tools CP-SAT on an ordinary laptop CPU to minimize seat waste ($P_{\mathrm{waste}}$) and gaps, audit room/lab utilization, diagnose impossible rules via UNSAT cores, and benchmark against a greedy baseline.
+  \item \textbf{1:05--2:00 (Live Demo \& Telemetry):} Walk rapidly through Stage 1 (5s) and Stage 2 approval (10s) on the synthetic Algerian CS CSV pack, show the generated timetable, Live Telemetry Bar, seat fill rate vs.\ baseline, occupancy heatmap, and Free-Room Finder, then hand control to the jury for their \textbf{three live test cases} (e.g., closing a computer lab, changing a teacher's availability/preference, editing/uploading CSV, or injecting a deliberate contradiction to trigger UNSAT core diagnosis).
+\end{enumerate}
+
+\section{What the Team Should Emphasize}
+\begin{itemize}
+  \item The system solves a genuine, recurring Algerian university department bottleneck without modifying PROGRES or Moodle.
+  \item Mandatory rules and soft preferences are strictly separated, and impossible rule sets are diagnosed transparently via CP-SAT assumptions.
+  \item The optimization engine is grounded in Symbolic AI (CP-SAT), benchmarked quantitatively against a greedy baseline on the exact same dataset.
+  \item The entire workflow runs 100\% offline on modest CPU-only hardware with live measured runtime and RAM telemetry and zero real personal data.
+  \item The What-If repair workflow preserves unaffected sessions (minimal disruption) and explains every moved assignment clearly.
+  \item Every teammate can explain every module of the codebase and optimization model during jury Q\&A.
+\end{itemize}
+
+\section{Claims to Avoid Until Verified}
+Do not claim that the system:
+\begin{itemize}
+  \item uses a trained deep-learning model or LLM for timetable generation;
+  \item understands arbitrary unrestricted natural language perfectly;
+  \item predicts teacher absences or future events without evaluated historical data;
+  \item always proves global optimality within a short time limit on arbitrarily large campuses;
+  \item always produces a globally minimal or unique UNSAT core when multiple independent conflicts coexist;
+  \item achieves a particular runtime, RAM footprint, or baseline gain without live measurements on the disclosed hardware.
+\end{itemize}
+
+% ================================================================
+\chapter{Conclusion and Future Work}
+% ================================================================
+
+SCHEDULYX X proposes a practical approach to university resource-utilization intelligence and timetable construction using constraint-based optimization. Its central contribution is to transform static spreadsheets into an auditable optimization and decision-support workflow that eliminates hard conflicts, minimizes seat-capacity waste, exposes underutilized labs and empty rooms, distinguishes mandatory rules from preferences, and adapts to disruptions without cascading chaos.
+
+The most important extension beyond initial generation is schedule repair. When a room or availability condition changes, the system should attempt to preserve unaffected assignments while restoring validity. Human-aware preferences and grounded explanations can make the resulting schedules more useful and easier to trust.
+
+The recommended development strategy is to deliver a dependable 100\% offline local MVP first: validated synthetic Algerian LMD spreadsheet data, core hard constraints, weighted soft objectives, timetable visualization and Excel export, multi-scenario minimal-disruption repair, CP-SAT assumption-based UNSAT core diagnosis, and quantitative benchmarking with live hardware telemetry. Natural-language processing, RAG, and predictive analytics remain optional future directions that should never jeopardize the reliability of the core scheduling engine.
+
+\section*{Future Work}
+Potential future extensions include:
+\begin{itemize}
+  \item A multilingual natural-language interface for proposing structured preferences.
+  \item RAG over approved university regulations and scheduling documents.
+  \item More advanced fairness metrics and configurable preference policies.
+  \item Richer repair strategies for teacher absence, room changes, and new groups.
+  \item Historical analytics and carefully evaluated predictive models.
+  \item Multi-department or multi-campus scheduling.
+  \item Integration with official university information systems.
+\end{itemize}
+
+\appendix
+\chapter{Glossary}
+\begin{description}
+  \item[Constraint] A rule restricting the assignments that a timetable may contain.
+  \item[Hard constraint] A mandatory rule that a valid timetable must satisfy.
+  \item[Soft constraint] A preference represented by a penalty in the optimization objective.
+  \item[Constraint Programming (CP)] A method for modeling and solving problems using variables, domains, and constraints.
+  \item[CP-SAT] A constraint programming solver that combines constraint propagation and SAT-based techniques with optimization capabilities.
+  \item[Combinatorial optimization] Optimization over a finite or discrete set of possible configurations.
+  \item[Feasible solution] A solution satisfying all modeled hard constraints.
+  \item[Optimal solution] A feasible solution proven best for the modeled objective.
+  \item[Infeasible model] A model for which no assignment satisfies all enforced constraints.
+  \item[What-if analysis] Testing how a change in conditions affects a previously generated solution.
+  \item[Schedule repair] Re-optimization of an existing timetable after a change, usually with a preference for minimal disruption.
+  \item[Assumption literal] A Boolean guard variable attached to a constraint in CP-SAT (\texttt{OnlyEnforceIf}) to enable automated conflict diagnosis without modifying the core model.
+  \item[UNSAT core] A sufficient subset of contradictory hard constraints returned by a solver when no feasible solution exists.
+  \item[Greedy baseline] A fast, deterministic heuristic scheduler (e.g., most-constrained-first) used as a reference benchmark to quantify CP-SAT improvements.
+  \item[Seat fill rate] Ratio of scheduled students to assigned room seats ($\sum n_s / \sum c_{r(s)}$), measuring how closely room capacities match group sizes.
+  \item[Capacity waste] Excess unused seats ($c_r - n_s$) resulting from assigning a small group to an oversized room; directly penalized via $P_{\mathrm{waste}}$.
+  \item[Schedule stability rate] Fraction of sessions whose time and room assignments remain unchanged after a repair run ($1 - P_{\mathrm{changes}}/|S|$).
+  \item[Hybrid Neuro-Symbolic AI] An architecture combining language/retrieval components (NLU and Policy RAG) with exact symbolic constraint reasoning (OR-Tools CP-SAT) under explicit human validation gates.
+  \item[RAG] Retrieval-Augmented Generation; a method that retrieves relevant external or local documents to support a grounded, cited response.
+\end{description}
+
+\chapter{Selected Technical References}
+The following official documentation is recommended when implementing the proposed stack:
+\begin{itemize}
+  \item Google OR-Tools: \url{https://developers.google.com/optimization}
+  \item OR-Tools CP-SAT documentation: \url{https://developers.google.com/optimization/cp/cp_solver}
+  \item FastAPI documentation: \url{https://fastapi.tiangolo.com/}
+  \item React documentation: \url{https://react.dev/}
+  \item TypeScript documentation: \url{https://www.typescriptlang.org/docs/}
+  \item SQLite documentation: \url{https://www.sqlite.org/docs.html}
+  \item Pytest documentation: \url{https://docs.pytest.org/}
+\end{itemize}
+
+\vfill
+\begin{center}
+\textbf{SCHEDULYX X -- Team OUTLIERS}\\
+\textit{The Exception Is Our Standard.}
+\end{center}
+
+\end{document}

@@ -1,0 +1,49 @@
+course_code,title,faculty_id,department_id,cohort_id,home_zone,cours_per_week,td_per_week,tp_per_week,tp_equipment,allowed_days
+ALGO1,Algorithmique et Structures de Donnees 1 (ASD1 - L1 MI),FAC_SCIENCES,INFO,L1_MI,Wing_Right_MI,2,1,1,PC_Lab,Saturday;Sunday;Monday;Tuesday;Wednesday
+ANALYSE1,Analyse 1 (L1 MI),FAC_SCIENCES,MATH,L1_MI,Wing_Right_MI,2,2,0,,Saturday;Sunday;Monday;Tuesday;Wednesday
+ALGEBRE1,Algebre 1 (L1 MI),FAC_SCIENCES,MATH,L1_MI,Wing_Right_MI,1,1,0,,Saturday;Sunday;Monday;Tuesday;Wednesday
+SM1,Structure Machine 1 (L1 MI),FAC_SCIENCES,INFO,L1_MI,Wing_Right_MI,1,1,0,,Saturday;Sunday;Monday;Tuesday;Wednesday
+ALG2_MATH,Algebre Lineaire 2 (L2 Math),FAC_SCIENCES,MATH,L2_MATH,Wing_Right_MI,2,1,0,,Sunday;Monday;Tuesday;Wednesday;Thursday
+ANALYSE3,Analyse Fonctionnelle (L3 Math),FAC_SCIENCES,MATH,L3_MATH,Wing_Right_MI,2,1,0,,Sunday;Monday;Tuesday;Wednesday;Thursday
+EDP_M1,Equations aux Derivees Partielles (M1 Analyse),FAC_SCIENCES,MATH,M1_ANALYSE,Wing_Right_MI,1,1,0,,Sunday;Monday;Tuesday;Wednesday;Thursday
+PROBA_M1,Processus Stochastiques (M1 ProbaStat),FAC_SCIENCES,MATH,M1_PROBA_STAT,Wing_Right_MI,1,1,0,,Sunday;Monday;Tuesday;Wednesday;Thursday
+MODEL_M1,Modelisation Numerique (M1 Math App),FAC_SCIENCES,MATH,M1_MATH_APP,Wing_Right_MI,1,1,0,,Sunday;Monday;Tuesday;Wednesday;Thursday
+ALGO2,Algorithmique et Structures de Donnees 3 (ASD3 - L2 Info),FAC_SCIENCES,INFO,L2_Info,Wing_Right_MI,2,1,1,PC_Lab,Sunday;Monday;Tuesday;Wednesday;Thursday
+SE1,Systemes d'Exploitation 1 (L2 Info),FAC_SCIENCES,INFO,L2_Info,Wing_Right_MI,1,1,1,PC_Lab,Sunday;Monday;Tuesday;Wednesday;Thursday
+BDD,Bases de Donnees / SI 1 (L2 Info),FAC_SCIENCES,INFO,L2_Info,Wing_Right_MI,1,1,1,PC_Lab,Sunday;Monday;Tuesday;Wednesday;Thursday
+POO,Programmation Orientee Objet (L2 Info),FAC_SCIENCES,INFO,L2_Info,Wing_Right_MI,1,0,1,PC_Lab,Sunday;Monday;Tuesday;Wednesday;Thursday
+THL,Theorie des Langages et Automates (L2 Info),FAC_SCIENCES,INFO,L2_Info,Wing_Right_MI,1,1,0,,Sunday;Monday;Tuesday;Wednesday;Thursday
+ANALYSE2,Methodes Numeriques et Logique (L2 Info - Math),FAC_SCIENCES,MATH,L2_Info,Wing_Right_MI,1,1,0,,Sunday;Monday;Tuesday;Wednesday;Thursday
+COMP,Compilation (L3 SI),FAC_SCIENCES,INFO,L3_SI,Wing_Right_MI,1,1,1,PC_Lab,Sunday;Monday;Tuesday;Wednesday;Thursday
+GL_ISIL,Genie Logiciel et Modelisation UML (L3 ISIL),FAC_SCIENCES,INFO,L3_ISIL,Wing_Right_MI,1,1,1,PC_Lab,Sunday;Monday;Tuesday;Wednesday;Thursday
+ML_IA,Apprentissage Automatique (M1 IA),FAC_SCIENCES,INFO,M1_IA,Wing_Right_MI,1,0,1,PC_Lab,Sunday;Monday;Tuesday;Wednesday;Thursday
+ARCH_GLAA,Architecture Logicielle Avancee (M1 GLAA),FAC_SCIENCES,INFO,M1_GLAA,Wing_Right_MI,1,0,1,PC_Lab,Sunday;Monday;Tuesday;Wednesday;Thursday
+SIAA_IA,Systemes d'Information Avances (M1 SIAA),FAC_SCIENCES,INFO,M1_SIAA,Wing_Right_MI,1,0,1,PC_Lab,Sunday;Monday;Tuesday;Wednesday;Thursday
+NET_RSD,Reseaux et Systemes Distribues (M1 RSD),FAC_SCIENCES,INFO,M1_RSD,Wing_Right_MI,1,0,1,PC_Lab,Sunday;Monday;Tuesday;Wednesday;Thursday
+BIGDATA_DS,Fouille et Science des Donnees (M1 DS),FAC_SCIENCES,INFO,M1_DS,Wing_Right_MI,1,0,1,PC_Lab,Sunday;Monday;Tuesday;Wednesday;Thursday
+DL_M2IA,Deep Learning et Vision par Ordinateur (M2 IA),FAC_SCIENCES,INFO,M2_IA,Wing_Right_MI,1,0,1,PC_Lab,Sunday;Monday;Tuesday;Wednesday;Thursday
+ERP_M2SIAA,Integration de Systemes d'Entreprise (M2 SIAA),FAC_SCIENCES,INFO,M2_SIAA,Wing_Right_MI,1,0,1,PC_Lab,Sunday;Monday;Tuesday;Wednesday;Thursday
+BIO1_SNV,Biologie Cellulaire (L1 SNV),FAC_SCIENCES,SNV,L1_SNV,Wing_Left_SNV_SM,1,1,2,Bio_Lab,Sunday;Monday;Tuesday;Wednesday;Thursday
+BIOCELL,Biologie Cellulaire et Genetique (L2 SNV),FAC_SCIENCES,SNV,L2_SNV,Wing_Left_SNV_SM,1,1,1,Bio_Lab,Sunday;Monday;Tuesday;Wednesday;Thursday
+BIOCHIM3,Biochimie Metabolique (L3 Biochimie),FAC_SCIENCES,SNV,L3_BIOCHIM,Wing_Left_SNV_SM,1,0,1,Bio_Lab,Sunday;Monday;Tuesday;Wednesday;Thursday
+ECOL3,Ecologie des Ecosystemes (L3 Ecologie),FAC_SCIENCES,SNV,L3_ECOL,Wing_Left_SNV_SM,1,1,0,,Sunday;Monday;Tuesday;Wednesday;Thursday
+BEMA3,Hydrobiologie Marine (L3 BEMA),FAC_SCIENCES,SNV,L3_BEMA,Wing_Left_SNV_SM,1,0,1,Bio_Lab,Sunday;Monday;Tuesday;Wednesday;Thursday
+AGRO3,Production Vegetale (L3 Agro),FAC_SCIENCES,SNV,L3_AGRO,Wing_Left_SNV_SM,1,0,1,Bio_Lab,Sunday;Monday;Tuesday;Wednesday;Thursday
+ALIM3,Technologie Alimentaire et Qualite (L3 Alim),FAC_SCIENCES,SNV,L3_ALIM,Wing_Left_SNV_SM,1,0,1,Bio_Lab,Sunday;Monday;Tuesday;Wednesday;Thursday
+BIOTECH_M1,Genie Genetique (M1 Biotech),FAC_SCIENCES,SNV,M1_BIOTECH,Wing_Left_SNV_SM,1,0,1,Bio_Lab,Sunday;Monday;Tuesday;Wednesday;Thursday
+MICRO_M1,Microbiologie Industrielle (M1 Microbio),FAC_SCIENCES,SNV,M1_MICROBIO,Wing_Left_SNV_SM,1,0,1,Bio_Lab,Sunday;Monday;Tuesday;Wednesday;Thursday
+MECA1_SM,Physique 1 - Mecanique du Point (L1 SM),FAC_SCIENCES,PHYS,L1_SM,Wing_Left_SNV_SM,2,1,1,Physics_Lab,Sunday;Monday;Tuesday;Wednesday;Thursday
+CHIM1_SM,Chimie 1 - Structure de la Matiere (L1 SM),FAC_SCIENCES,CHIM,L1_SM,Wing_Left_SNV_SM,2,1,1,Chem_Lab,Sunday;Monday;Tuesday;Wednesday;Thursday
+MATH1_SM,Mathematiques 1 - Analyse et Algebre (L1 SM),FAC_SCIENCES,MATH,L1_SM,Wing_Left_SNV_SM,2,1,0,,Sunday;Monday;Tuesday;Wednesday;Thursday
+PHYS2,Physique Generale 2 (L2 Phys),FAC_SCIENCES,PHYS,L2_PHYS,Wing_Left_SNV_SM,1,1,1,Physics_Lab,Sunday;Monday;Tuesday;Wednesday;Thursday
+INFO_SM,Informatique Scientifique (L2 Phys),FAC_SCIENCES,PHYS,L2_PHYS,Wing_Left_SNV_SM,0,0,1,PC_Lab,Sunday;Monday;Tuesday;Wednesday;Thursday
+QUANT3,Mecanique Quantique (L3 Phys Fond),FAC_SCIENCES,PHYS,L3_PHYS_FOND,Wing_Left_SNV_SM,1,0,1,Physics_Lab,Sunday;Monday;Tuesday;Wednesday;Thursday
+ENERG3,Thermodynamique Energetique (L3 Phys Energ),FAC_SCIENCES,PHYS,L3_PHYS_ENERG,Wing_Left_SNV_SM,1,0,1,Physics_Lab,Sunday;Monday;Tuesday;Wednesday;Thursday
+MAT_PHYS3,Physique des Materiaux (L3 Phys Mat),FAC_SCIENCES,PHYS,L3_PHYS_MAT,Wing_Left_SNV_SM,1,0,1,Physics_Lab,Sunday;Monday;Tuesday;Wednesday;Thursday
+SOLAR_M1,Energies Renouvelables (M1 Phys ENR),FAC_SCIENCES,PHYS,M1_PHYS_ENR,Wing_Left_SNV_SM,1,0,1,Physics_Lab,Sunday;Monday;Tuesday;Wednesday;Thursday
+CHIM_ORG,Chimie Organique (L2 Chim),FAC_SCIENCES,CHIM,L2_CHIM,Wing_Left_SNV_SM,1,1,1,Chem_Lab,Sunday;Monday;Tuesday;Wednesday;Thursday
+CHIM_F3,Cinetique Chimique (L3 Chim Fond),FAC_SCIENCES,CHIM,L3_CHIM_FOND,Wing_Left_SNV_SM,1,0,1,Chem_Lab,Sunday;Monday;Tuesday;Wednesday;Thursday
+CHIM_ANAL3,Chimie Analytique Instrumentale (L3 Chim Anal),FAC_SCIENCES,CHIM,L3_CHIM_ANAL,Wing_Left_SNV_SM,1,0,1,Chem_Lab,Sunday;Monday;Tuesday;Wednesday;Thursday
+CHIM_PHAR,Chimie Pharmaceutique (M1 Chim Pharma),FAC_SCIENCES,CHIM,M1_CHIM_PHARMA,Wing_Left_SNV_SM,1,0,1,Chem_Lab,Sunday;Monday;Tuesday;Wednesday;Thursday
+CHIM_ORG_M1,Synthese Organique Avancee (M1 Chim Org),FAC_SCIENCES,CHIM,M1_CHIM_ORG,Wing_Left_SNV_SM,1,0,1,Chem_Lab,Sunday;Monday;Tuesday;Wednesday;Thursday
+CHIM_MAT_M1,Chimie des Materiaux et Environnement (M1 Chim Mat),FAC_SCIENCES,CHIM,M1_CHIM_MAT,Wing_Left_SNV_SM,1,0,1,Chem_Lab,Sunday;Monday;Tuesday;Wednesday;Thursday
